@@ -16,6 +16,22 @@
     "tags": "estudio, productividad"
   },
   {
+    "archivo": "desapareciendo.html",
+    "titulo": "Volver al futuro",
+    "resumen": "El mundo merece ser un lugar mejor.",
+    "fecha": "2026-12-11",
+    "etiquetas": [
+      "estudio",
+      "productividad"
+    ],
+    "slug": "tecnicas_de_estudio",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo.",
+    "tags": "estudio, productividad"
+  },
+  {
     "archivo": "capacitores.html",
     "titulo": "Capacitores: carga, energía y circuitos RC",
     "resumen": "Capacitancia, energía almacenada y circuitos RC de carga/descarga.",
