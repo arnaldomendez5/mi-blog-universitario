@@ -531,48 +531,7 @@
         // ===============================
         // REPRODUCTOR DE MÚSICA
         // ===============================
-        const songs = [
-            { name: "Back In Black", file: "./songs/06BackInBlack.mp3" },
-            { name: "Shake A Leg", file: "./songs/09-ShakeaLeg.mp3" }
-        ];
-        const player = document.getElementById("miniPlayer");
-        const playBtn = document.getElementById("playBtn");
-        const songTitle = document.getElementById("songTitle");
-
-        let currentSong = 0;
-
-        function cargarCancion(i) {
-            if (i >= songs.length) i = 0;
-            currentSong = i;
-            player.src = songs[i].file;
-            songTitle.textContent = "🎵 " + songs[i].name;
-        }
-
-        playBtn.onclick = function() {
-            if (player.paused) {
-                player.play();
-            } else {
-                player.pause();
-            }
-        };
-
-        player.addEventListener("play", () => { playBtn.textContent = "⏸"; });
-        player.addEventListener("pause", () => { playBtn.textContent = "▶"; });
-        player.addEventListener("ended", () => {
-            currentSong++;
-            if (currentSong >= songs.length) currentSong = 0;
-            cargarCancion(currentSong);
-            player.play();
-        });
-
-        document.getElementById("song1").onclick = () => { cargarCancion(0);
-            player.play(); };
-        document.getElementById("song2").onclick = () => { cargarCancion(1);
-            player.play(); };
-        document.getElementById("song3").onclick = () => { cargarCancion(2);
-            player.play(); };
-
-        cargarCancion(0);
+ 
 
         // ===============================
         // GALERÍA DE IMÁGENES (carpeta img/)
