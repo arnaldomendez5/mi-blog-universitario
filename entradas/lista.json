@@ -1,848 +1,234 @@
 [
-
-
-0
-:
-{
-
-archivo
-:
-"tecnicas_de_estudio.html"
-
-titulo
-:
-"Las 3 Técnicas de Estudio Científicamente Probadas"
-
-resumen
-:
-"Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo."
-
-fecha
-:
-"2026-07-13"
-
-
-etiquetas
-:
-[
-
-0
-:
-"estudio"
-
-1
-:
-"productividad"
-
-slug
-:
-"tecnicas_de_estudio"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Académico"
-
-imagen
-:
-""
-
-contenido
-:
-"Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo."
-
-tags
-:
-"estudio, productividad"
-
-
-1
-:
-{
-
-archivo
-:
-"desapareciendo.html"
-
-titulo
-:
-"Volver al futuro"
-
-resumen
-:
-"El mundo merece ser un lugar mejor."
-
-fecha
-:
-"2026-12-11"
-
-
-etiquetas
-:
-[
-
-0
-:
-"reflexión"
-
-1
-:
-"sociedad"
-
-slug
-:
-"desapareciendo"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Editorial"
-
-imagen
-:
-""
-
-contenido
-:
-"Reflexión sobre el rumbo actual y por qué el mundo merece ser un lugar mejor."
-
-tags
-:
-"reflexión, sociedad"
-
-
-2
-:
-{
-
-archivo
-:
-"capacitores.html"
-
-titulo
-:
-"Capacitores: carga, energía y circuitos RC"
-
-resumen
-:
-"Capacitancia, energía almacenada y circuitos RC de carga/descarga."
-
-fecha
-:
-"2026-09-04"
-
-
-etiquetas
-:
-[
-
-0
-:
-"biofísica"
-
-1
-:
-"electricidad"
-
-slug
-:
-"capacitores"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Biofísica"
-
-imagen
-:
-"assets/img/capacitores-luces.svg"
-
-contenido
-:
-"Análisis de capacitancia, energía almacenada y comportamiento transitorio en circuitos RC de carga y descarga."
-
-
-tags
-:
-[
-
-0
-:
-"capacitores"
-
-1
-:
-"circuitos"
-
-
-3
-:
-{
-
-archivo
-:
-"barrancas-neuquen.html"
-
-titulo
-:
-"Barrancas, Neuquén: Un Paraíso Natural en la Patagonia"
-
-resumen
-:
-"Guía completa para visitar Barrancas, Neuquén: cómo llegar, qué ver, mejor época y consejos para recorrer esta joya de la Patagonia."
-
-fecha
-:
-"2026-07-13"
-
-
-etiquetas
-:
-[
-
-0
-:
-"viajes"
-
-1
-:
-"neuquén"
-
-2
-:
-"patagonia"
-
-3
-:
-"naturaleza"
-
-slug
-:
-"barrancas-neuquen"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Geografía"
-
-imagen
-:
-""
-
-contenido
-:
-"Guía completa para visitar Barrancas, Neuquén: cómo llegar, qué ver, mejor época y consejos para recorrer esta joya de la Patagonia."
-
-tags
-:
-"viajes, neuquén, patagonia, naturaleza"
-
-
-4
-:
-{
-
-archivo
-:
-"prevencion-accidentes.html"
-
-titulo
-:
-"Prevención de Accidentes Automovilísticos: Guía para Conductores"
-
-resumen
-:
-"Consejos prácticos para prevenir accidentes de tránsito: estadísticas, factores de riesgo, medidas preventivas y protocolo de emergencia."
-
-fecha
-:
-"2026-07-13"
-
-
-etiquetas
-:
-[
-
-0
-:
-"seguridad"
-
-1
-:
-"conducción"
-
-2
-:
-"prevención"
-
-3
-:
-"viales"
-
-slug
-:
-"prevencion-accidentes"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Seguridad"
-
-imagen
-:
-""
-
-contenido
-:
-"Consejos prácticos para prevenir accidentes de tránsito: estadísticas, factores de riesgo, medidas preventivas y protocolo de emergencia."
-
-tags
-:
-"seguridad, conducción, prevención, viales"
-
-
-5
-:
-{
-
-archivo
-:
-"musica-y-mente.html"
-
-titulo
-:
-"Música y Mente: El Poder Terapéutico de la Música"
-
-resumen
-:
-"Cómo la música impacta en el cerebro, reduce el estrés, mejora la memoria y potencia el bienestar emocional. Incluye selección recomendada."
-
-fecha
-:
-"2026-07-13"
-
-
-etiquetas
-:
-[
-
-0
-:
-"música"
-
-1
-:
-"psicología"
-
-2
-:
-"bienestar"
-
-3
-:
-"cerebro"
-
-slug
-:
-"musica-y-mente"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Neurociencia"
-
-imagen
-:
-""
-
-contenido
-:
-"Cómo la música impacta en el cerebro, reduce el estrés, mejora la memoria y potencia el bienestar emocional. Incluye selección recomendada."
-
-tags
-:
-"música, psicología, bienestar, cerebro"
-
-
-6
-:
-{
-
-archivo
-:
-"que-es-una-rave.html"
-
-titulo
-:
-"¿Qué es una Rave? Historia, Filosofía y Cultura"
-
-resumen
-:
-"Origen de la cultura rave en el Londres de los años 80, la filosofía PLUR, sus características principales y su impacto cultural."
-
-fecha
-:
-"2026-07-14"
-
-
-etiquetas
-:
-[
-
-0
-:
-"música"
-
-1
-:
-"cultura"
-
-2
-:
-"historia"
-
-3
-:
-"electrónica"
-
-4
-:
-"rave"
-
-slug
-:
-"que-es-una-rave"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Cultura"
-
-imagen
-:
-""
-
-contenido
-:
-"Origen de la cultura rave en el Londres de los años 80, la filosofía PLUR, sus características principales y su impacto cultural."
-
-tags
-:
-"música, cultura, historia, electrónica, rave"
-
-
-7
-:
-{
-
-archivo
-:
-"ciberestafas.html"
-
-titulo
-:
-"Ciberestafas: cómo identificarlas y protegerte"
-
-resumen
-:
-"Guía práctica sobre los vectores más frecuentes de fraude digital, cómo reconocerlos y medidas concretas de protección."
-
-fecha
-:
-"2026-07-15"
-
-
-etiquetas
-:
-[
-
-0
-:
-"seguridad"
-
-1
-:
-"ciberestafas"
-
-2
-:
-"phishing"
-
-slug
-:
-"ciberestafas"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Ciberseguridad"
-
-imagen
-:
-""
-
-contenido
-:
-"Guía práctica sobre los vectores más frecuentes de fraude digital, cómo reconocerlos y medidas concretas de protección."
-
-tags
-:
-"seguridad, ciberestafas, phishing"
-
-
-8
-:
-{
-
-archivo
-:
-"maradona-historia.html"
-
-titulo
-:
-"Diego Maradona: Trayectoria y Legado Deportivo"
-
-resumen
-:
-"Recorrido por su carrera: sus inicios en Villa Fiorito, Boca Juniors, la consagración en el Napoli, el Mundial de 1986 y su impacto cultural."
-
-fecha
-:
-"2026-07-15"
-
-
-etiquetas
-:
-[
-
-0
-:
-"fútbol"
-
-1
-:
-"deportes"
-
-2
-:
-"historia"
-
-3
-:
-"argentina"
-
-4
-:
-"maradona"
-
-slug
-:
-"maradona-historia"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Historia"
-
-imagen
-:
-""
-
-contenido
-:
-"Recorrido por su carrera: sus inicios en Villa Fiorito, Boca Juniors, la consagración en el Napoli, el Mundial de 1986 y su impacto cultural."
-
-tags
-:
-"fútbol, deportes, historia, argentina, maradona"
-
-
-9
-:
-{
-
-archivo
-:
-"historia-del-rock-nacional-argentino.html"
-
-titulo
-:
-"Historia del Rock Nacional Argentino"
-
-resumen
-:
-"El rock nacional argentino como movimiento cultural: desde sus orígenes en los años sesenta hasta su influencia en generaciones posteriores."
-
-fecha
-:
-"2026-07-24"
-
-
-etiquetas
-:
-[
-
-0
-:
-"rock"
-
-1
-:
-"argentina"
-
-2
-:
-"música"
-
-3
-:
-"cultura"
-
-4
-:
-"historia"
-
-slug
-:
-"historia-del-rock-nacional-argentino"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Cultura"
-
-imagen
-:
-""
-
-contenido
-:
-"El rock nacional argentino como movimiento cultural: desde sus orígenes en los años sesenta hasta su influencia en generaciones posteriores."
-
-tags
-:
-"rock, argentina, música, cultura, historia"
-
-
-10
-:
-{
-
-archivo
-:
-"historia-de-linux-y-el-software-libre.html"
-
-titulo
-:
-"Historia de Linux y el Software Libre"
-
-resumen
-:
-"Cómo Linux nació como proyecto de código abierto permitiendo estudiar, modificar y compartir software, transformando la informática moderna."
-
-fecha
-:
-"2026-07-24"
-
-
-etiquetas
-:
-[
-
-0
-:
-"linux"
-
-1
-:
-"software libre"
-
-2
-:
-"código abierto"
-
-3
-:
-"informática"
-
-slug
-:
-"historia-de-linux-y-el-software-libre"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Tecnología"
-
-imagen
-:
-""
-
-contenido
-:
-"Cómo Linux nació como proyecto de código abierto permitiendo estudiar, modificar y compartir software, transformando la informática moderna."
-
-tags
-:
-"linux, software libre, código abierto, informática"
-
-
-11
-:
-{
-
-slug
-:
-"sistema-linfatico"
-
-archivo
-:
-"sistema-linfatico.html"
-
-titulo
-:
-"Sistema Linfático: Anatomía y Función"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Ciencia"
-
-imagen
-:
-"img/SISTEMA.jpg"
-
-resumen
-:
-"Estructura anatómica encargada del transporte de la linfa, su recorrido desde los tejidos hasta el sistema venoso y su rol en el equilibrio de líquidos."
-
-contenido
-:
-"El sistema linfático es la estructura anatómica que transporta la linfa. Guarda algunas similitudes con el aparato circulatorio, pero el líquido que se transporta no es sangre, sino linfa. No es un sistema cerrado: se inicia en los tejidos corporales, continúa por los vasos linfáticos que aumentan de tamaño progresivamente hasta converger en el conducto torácico o en el conducto linfático derecho, desembocando ambos en el sistema venoso en la unión entre la vena subclavia y la vena yugular interna."
-
-fecha
-:
-"2026-07-25"
-
-tags
-:
-"sistema linfático, anatomía, fisiología"
-
-
-etiquetas
-:
-[
-
-0
-:
-"sistema linfático"
-
-1
-:
-"anatomía"
-
-
-12
-:
-{
-
-archivo
-:
-"camino-barrancas-neuquen.html"
-
-titulo
-:
-"El camino hacia Barrancas"
-
-resumen
-:
-"Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia Barrancas, Neuquén, con registro fotográfico propio."
-
-fecha
-:
-"2026-08-25"
-
-
-etiquetas
-:
-[
-
-0
-:
-"geografía"
-
-1
-:
-"neuquén"
-
-2
-:
-"patagonia"
-
-3
-:
-"naturaleza"
-
-4
-:
-"viajes"
-
-slug
-:
-"camino-barrancas-neuquen"
-
-autor
-:
-"Arnaldo"
-
-categoria
-:
-"Geografía"
-
-imagen
-:
-"img/camino-barrancas-neuquen.jpg"
-
-contenido
-:
-"Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia Barrancas, Neuquén, con registro fotográfico propio."
-
-tags
-:
-"geografía, neuquén, patagonia, naturaleza, viajes"
+  {
+    "archivo": "tecnicas_de_estudio.html",
+    "titulo": "Las 3 Técnicas de Estudio Científicamente Probadas",
+    "resumen": "Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo.",
+    "fecha": "2026-07-13",
+    "etiquetas": [
+      "estudio",
+      "productividad"
+    ],
+    "slug": "tecnicas_de_estudio",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo.",
+    "tags": "estudio, productividad"
+  },
+  {
+    "archivo": "desapareciendo.html",
+    "titulo": "Volver al futuro",
+    "resumen": "El mundo merece ser un lugar mejor.",
+    "fecha": "2026-12-11",
+    "etiquetas": [
+      "estudio",
+      "productividad"
+    ],
+    "slug": "desapareciendo",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "El mundo merece ser un lugar mejor.",
+    "tags": "estudio, productividad"
+  },
+  {
+    "archivo": "capacitores.html",
+    "titulo": "Capacitores: carga, energía y circuitos RC",
+    "resumen": "Capacitancia, energía almacenada y circuitos RC de carga/descarga.",
+    "fecha": "2026-09-04",
+    "etiquetas": [
+      "biofísica",
+      "electricidad"
+    ],
+    "slug": "capacitores",
+    "autor": "Arnaldo",
+    "categoria": "biofísica",
+    "imagen": "assets/img/capacitores-luces.svg",
+    "contenido": "",
+    "tags": [
+      "capacitores",
+      "circuitos"
+    ]
+  },
+  {
+    "archivo": "barrancas-neuquen.html",
+    "titulo": "Barrancas, Neuquén: Un Paraíso Natural en la Patagonia",
+    "resumen": "Guía completa para visitar  Barrancas Neuquén: cómo llegar, qué ver, mejor época y consejos para esta joya poco conocida de la Patagonia.",
+    "fecha": "2026-07-13",
+    "etiquetas": [
+      "viajes",
+      "neuquén",
+      "patagonia",
+      "naturaleza"
+    ],
+    "slug": "barrancas-neuquen",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Guía completa para visitar  Barrancas Neuquén: cómo llegar, qué ver, mejor época y consejos para esta joya poco conocida de la Patagonia.",
+    "tags": "viajes, neuquén, patagonia, naturaleza"
+  },
+  {
+    "archivo": "prevencion-accidentes.html",
+    "titulo": "Prevención de Accidentes Automovilísticos: Guía para Conductores",
+    "resumen": "Consejos prácticos para prevenir accidentes de tránsito. Estadísticas, factores de riesgo, medidas preventivas y protocolo de emergencia.",
+    "fecha": "2026-07-13",
+    "etiquetas": [
+      "seguridad",
+      "conducción",
+      "prevención",
+      "viales"
+    ],
+    "slug": "prevencion-accidentes",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Consejos prácticos para prevenir accidentes de tránsito. Estadísticas, factores de riesgo, medidas preventivas y protocolo de emergencia.",
+    "tags": "seguridad, conducción, prevención, viales"
+  },
+  {
+    "archivo": "musica-y-mente.html",
+    "titulo": "Música y Mente: El Poder Terapéutico de la Música",
+    "resumen": "Descubre cómo la música afecta tu cerebro, reduce el estrés, mejora la memoria y potencia tu bienestar emocional. Incluye playlist recomendada.",
+    "fecha": "2026-07-13",
+    "etiquetas": [
+      "música",
+      "psicología",
+      "bienestar",
+      "cerebro"
+    ],
+    "slug": "musica-y-mente",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Descubre cómo la música afecta tu cerebro, reduce el estrés, mejora la memoria y potencia tu bienestar emocional. Incluye playlist recomendada.",
+    "tags": "música, psicología, bienestar, cerebro"
+  },
+  {
+    "archivo": "que-es-una-rave.html",
+    "titulo": "¿Qué es una Rave? Historia, Filosofía y Cultura",
+    "resumen": "Descubre qué es una rave, su origen en el Londres de los 80, la filosofía PLUR, sus características y por qué genera tanta fascinación (y controversia).",
+    "fecha": "2026-07-14",
+    "etiquetas": [
+      "música",
+      "cultura",
+      "historia",
+      "electrónica",
+      "rave"
+    ],
+    "slug": "que-es-una-rave",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Descubre qué es una rave, su origen en el Londres de los 80, la filosofía PLUR, sus características y por qué genera tanta fascinación (y controversia).",
+    "tags": "música, cultura, historia, electrónica, rave"
+  },
+  {
+    "archivo": "ciberestafas.html",
+    "titulo": "Ciberestafas: cómo identificarlas y protegerte",
+    "resumen": "Guía práctica sobre los tipos más comunes de estafas digitales, cómo reconocerlas y cómo protegerte.",
+    "fecha": "2026-07-15",
+    "etiquetas": [
+      "seguridad",
+      "ciberestafas",
+      "phishing"
+    ],
+    "slug": "ciberestafas",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Guía práctica sobre los tipos más comunes de estafas digitales, cómo reconocerlas y cómo protegerte.",
+    "tags": "seguridad, ciberestafas, phishing"
+  },
+  {
+    "archivo": "maradona-historia.html",
+    "titulo": "Diego Maradona: Historia Completa del Dios del Fútbol",
+    "resumen": "Repaso por la vida y carrera de Maradona: sus inicios en Villa Fiorito, el paso por Boca, el 'Fútbol Champagne' en el Napoli, la gloria en el Mundial '86, sus polémicas y su eterno legado.",
+    "fecha": "2026-07-15",
+    "etiquetas": [
+      "fútbol",
+      "deportes",
+      "historia",
+      "argentina",
+      "maradona"
+    ],
+    "slug": "maradona-historia",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Repaso por la vida y carrera de Maradona: sus inicios en Villa Fiorito, el paso por Boca, el 'Fútbol Champagne' en el Napoli, la gloria en el Mundial '86, sus polémicas y su eterno legado.",
+    "tags": "fútbol, deportes, historia, argentina, maradona"
+  },
+  {
+    "archivo": "historia-del-rock-nacional-argentino.html",
+    "titulo": "Historia del Rock Nacional Argentino",
+    "resumen": "El rock nacional argentino es uno de los movimientos culturales más importantes del país. Desde sus orígenes en los años sesenta hasta la actualidad, ha influido en generaciones de músicos y seguidores.",
+    "fecha": "2026-07-24",
+    "etiquetas": [
+      "rock",
+      "argentina",
+      "música",
+      "cultura",
+      "historia"
+    ],
+    "slug": "historia-del-rock-nacional-argentino",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "El rock nacional argentino es uno de los movimientos culturales más importantes del país. Desde sus orígenes en los años sesenta hasta la actualidad, ha influido en generaciones de músicos y seguidores.",
+    "tags": "rock, argentina, música, cultura, historia"
+  },
+  {
+    "archivo": "historia-de-linux-y-el-software-libre.html",
+    "titulo": "Historia de Linux y el Software Libre",
+    "resumen": "Linux nació como un proyecto de código abierto que permitió a millones de personas estudiar, modificar y compartir software. Su filosofía basada en la colaboración transformó el mundo de la informática.",
+    "fecha": "2026-07-24",
+    "etiquetas": [
+      "linux",
+      "software libre",
+      "código abierto",
+      "informática"
+    ],
+    "slug": "historia-de-linux-y-el-software-libre",
+    "autor": "",
+    "categoria": "",
+    "imagen": "",
+    "contenido": "Linux nació como un proyecto de código abierto que permitió a millones de personas estudiar, modificar y compartir software. Su filosofía basada en la colaboración transformó el mundo de la informática.",
+    "tags": "linux, software libre, código abierto, informática"
+  },
+  {
+    "slug": "sistema-linfatico",
+    "archivo": "sistema-linfatico.html",
+    "titulo": "SISTEMA LINFÁTICO",
+    "autor": "WIKIPEDIA",
+    "categoria": "CIENCIA",
+    "imagen": "../img/SISTEMA.jpg",
+    "resumen": "El sistema linfático es la estructura anatómica que transporta la linfa. Guarda algunas similitudes con el aparato circulatorio, pero el líquido que se transporta no es sangre, sino linfa. No es un si",
+    "contenido": "El sistema linfático es la estructura anatómica que transporta la linfa. Guarda algunas similitudes con el aparato circulatorio, pero el líquido que se transporta no es sangre, sino linfa. No es un sistema cerrado, se inicia en los tejidos corporales, continúa por los vasos linfáticos que aumentan de tamaño progresivamente hasta converger en el conducto torácico o en el conducto linfático derecho, ambos desembocan en el sistema venoso en el punto de unión entre la vena subclavia y la vena yugular interna, cada uno en un lado. El sistema linfático constituye la segunda red de transporte de líquidos corporales, algunos autores lo consideran como una parte del aparato circulatorio. La linfa es un líquido de aspecto transparente y color blanquecino que recorre los vasos linfáticos y generalmente carece de pigmentos, se produce a partir del exceso de líquido que sale de los capilares sanguíneos al espacio intersticial y es recogido y transportado por los capilares linfáticos que drenan a vasos linfáticos más gruesos.",
+    "fecha": "2026-07-25",
+    "tags": "SISTEMA, LINFÁTICO",
+    "etiquetas": [
+      "SISTEMA",
+      "LINFÁTICO"
+    ]
+  },
+  {
+    "archivo": "camino-barrancas-neuquen.html",
+    "titulo": "El camino hacia Barrancas",
+    "resumen": "Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia Barrancas Neuquén, con foto propia del recorrido.",
+    "fecha": "2026-08-25",
+    "etiquetas": [
+      "geografía",
+      "neuquén",
+      "patagonia",
+      "naturaleza",
+      "viajes"
+    ],
+    "slug": "camino-barrancas-neuquen",
+    "autor": "",
+    "categoria": "",
+    "imagen": "../img/camino-barrancas-neuquen.jpg",
+    "contenido": "Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia las Barrancas de Neuquén, con foto propia del recorrido.",
+    "tags": "geografía, neuquén, patagonia, naturaleza, viajes"
+  }
+]
