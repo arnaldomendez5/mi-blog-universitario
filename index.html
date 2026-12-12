@@ -79,6 +79,11 @@ a{color:var(--v)}
 .header h1{font-size:4.2rem;text-transform:none}
 .tarjeta h2{font-size:2.2rem}.post-preview h2{font-size:1.6rem}.nav a{font-size:1.35rem}
 @media (max-width:700px){.header h1{font-size:3rem}.nav a{font-size:1.15rem}}
+.header-fila{align-items:stretch}
+.term{flex:1;min-width:260px;max-width:620px;display:flex;flex-direction:column;justify-content:center;gap:.6rem;background:#000;border:1px solid var(--l);border-left:3px solid var(--v);padding:1rem 1.2rem;font-size:.95rem}
+.cursor{color:var(--v);animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
 </style>
 </head>
 <body>
@@ -88,7 +93,10 @@ a{color:var(--v)}
 <header class="header">
   <div class="header-fila">
     <h1><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Blog<br/>Arnaldo</h1>
-    <div class="sub">Apuntes, código y proyectos</div>
+    <div class="term">
+      <div>root@soyunvirus:~$ <span id="tipeo">Apuntes, código y proyectos</span><span class="cursor">█</span></div>
+      <div>Estado: en línea | <span id="reloj"></span></div>
+    </div>
   </div>
   <img src="img/file_000000009540720eba54e16e68d6cd7b.png.jpeg" alt="Portada del blog" />
 </header>
@@ -221,6 +229,22 @@ fetch("entradas/lista.json")
     document.getElementById("lista-articulos").innerHTML =
       `<p>ERROR: no se pudieron cargar los artículos.</p>`;
   });
+
+// Terminal del encabezado
+const frases = ["Apuntes, código y proyectos", "Biofísica y universidad", "Electrónica y reparaciones", "Inteligencia artificial"];
+const tipeo = document.getElementById("tipeo");
+let fr = 0, largo = frases[0].length, borrando = true;
+function escribir(){
+  largo += borrando ? -1 : 1;
+  if (largo === 0) { borrando = false; fr = (fr + 1) % frases.length; }
+  tipeo.textContent = frases[fr].slice(0, largo);
+  let espera = borrando ? 35 : 80;
+  if (!borrando && largo === frases[fr].length) { borrando = true; espera = 2200; }
+  setTimeout(escribir, espera);
+}
+const reloj = () => document.getElementById("reloj").textContent = new Date().toLocaleTimeString("es-AR", { hour12: false });
+reloj(); setInterval(reloj, 1000);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(escribir, 2200);
 
 // Lluvia de caracteres
 const c = document.getElementById("lluvia");
