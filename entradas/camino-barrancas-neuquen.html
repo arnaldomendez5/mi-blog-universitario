@@ -1,107 +1,291 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El camino hacia Barrancas: Geografía de la Puna Neuquén | Mi Blog</title>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528178299885468"
-     crossorigin="anonymous"></script>
-    <meta name="description" content="Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia las Barrancas de Neuquén.">
+
+    <title>Barrancas | Norte Neuquino</title>
+
+    <meta name="description"
+    content="Conocé Barrancas, localidad del norte de Neuquén. Su historia, paisajes, cultura y tradiciones.">
+
     <style>
-        * { box-sizing: border-box; }
-        body { 
-            font-family: sans-serif; 
-            line-height: 1.8; 
-            max-width: 800px; 
-            margin: 0 auto; 
-            padding: 20px; 
-            color: #2c3e50; 
-            background-color: #e5e9f0;
-            background-image: 
-                linear-gradient(#ffffff 2px, transparent 2px),
-                linear-gradient(90deg, #ffffff 2px, transparent 2px);
-            background-size: 40px 40px;
-            background-position: -2px -2px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        nav { margin-bottom: 20px; }
-        nav a { margin-right: 15px; text-decoration: none; color: #2980b9; font-weight: bold; }
-        article { 
-            background: #ffffff; 
-            padding: 35px; 
-            border-radius: 12px; 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f2ed;
+            color: #303030;
+            line-height: 1.7;
         }
-        h1 { color: #1a3c4a; font-size: 2rem; }
-        h2 { color: #1a3c4a; margin-top: 30px; border-bottom: 2px solid #e5e9f0; padding-bottom: 8px; }
-        .fecha { color: #7f8c8d; font-size: 0.9rem; margin-bottom: 25px; }
-        .destacado {
-            background: #f0f7fa;
-            padding: 15px 20px;
-            border-left: 4px solid #2c5f6e;
-            border-radius: 4px;
-            margin: 20px 0;
+
+        header {
+            background: #263d35;
+            color: white;
+            padding: 20px;
+            text-align: center;
         }
-        ul { padding-left: 25px; }
-        li { margin-bottom: 6px; }
-        a { color: #2980b9; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        hr { border: none; border-top: 2px dashed #d5dbdb; margin: 25px 0; }
-        img { max-width: 100%; height: auto; border-radius: 6px; margin: 15px 0; }
-        figcaption { font-size: 0.85rem; color: #7f8c8d; text-align: center; margin-top: -8px; }
+
+        nav {
+            background: #182b25;
+            padding: 12px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 420px;
+            background:
+                linear-gradient(#0007, #0008),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e")
+                center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 6vw, 60px);
+        }
+
+        .hero p {
+            font-size: 19px;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        h2 {
+            color: #355b49;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #c49a62;
+            padding-bottom: 8px;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .tarjeta {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        .tarjeta h3 {
+            color: #355b49;
+            margin-bottom: 8px;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #263d35;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #e7c58e;
+        }
+
+        @media(max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-    <nav>
-        <a href="../index.html">Inicio</a>
-        <a href="../contacto.html">Contacto</a>
-        <a href="../privacidad.html">Privacidad</a>
-    </nav>
+<header>
+    <h1>BARRANCAS</h1>
+    <p>Provincia del Neuquén · Argentina</p>
+</header>
 
-    <article>
-        <h1>🏔️ El camino hacia las Barrancas: Geografía de la Puna Neuquina</h1>
-        <p class="fecha">📅 25 de agosto de 2026 · ⏱️ 3 min de lectura</p>
+<nav>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="#historia">Historia</a>
+    <a href="#naturaleza">Naturaleza</a>
+    <a href="#cultura">Cultura</a>
+</nav>
 
-        <figure>
-            <img src="../img/camino-barrancas-neuquen.jpg" alt="Camino de tierra rumbo a un cerro árido en Barrancas, Neuquén, con cielo nublado">
-            <figcaption>Camino de tierra hacia el cerro, zona de Barrancas, Neuquén.</figcaption>
-        </figure>
+<div class="hero">
+    <div>
+        <h1>Barrancas</h1>
+        <p>Identidad, historia y naturaleza del norte neuquino.</p>
+    </div>
+</div>
 
-        <p>Esta foto la saqué en el camino hacia <strong>Barrancas, Neuquén</strong>, y muestra bastante bien cómo es el paisaje de esta zona de precordillera: un terreno árido, dominado por un cerro de perfil suave y una huella de tierra que se pierde entre la vegetación baja.</p>
+<main>
 
-        <h2>🌄 Un relieve de origen volcánico</h2>
-        <p>El cerro que se ve al fondo tiene esa forma redondeada y sin vegetación densa típica de las <strong>formaciones volcánicas antiguas</strong> de la región neuquina. Esta zona forma parte de una franja de la Patagonia árida donde el vulcanismo dejó su huella en conos y mesetas suavizados por miles de años de erosión eólica e hídrica.</p>
+    <section id="ubicacion">
+        <h2>Conociendo Barrancas</h2>
 
-        <h2>🌿 Vegetación de estepa</h2>
-        <p>En primer plano se ve la vegetación característica de la <strong>estepa patagónica</strong>: arbustos bajos y dispersos, adaptados a la escasez de agua y a los fuertes vientos. Son plantas resistentes, con hojas pequeñas o espinosas, que logran sobrevivir en un suelo pedregoso y con muy poca materia orgánica.</p>
+        <p>
+            Barrancas es una localidad ubicada en el extremo
+            norte de la provincia del Neuquén, dentro del
+            departamento Pehuenches, en la República Argentina.
+        </p>
 
-        <h2>☁️ El cielo como parte del paisaje</h2>
-        <p>El cielo parcialmente nublado que se ve en la imagen es habitual en esta zona: las corrientes de aire que suben desde la cordillera generan nubosidad cambiante durante el día, aunque las precipitaciones son escasas la mayor parte del año.</p>
+        <p>
+            Se encuentra junto al río Barrancas, que establece
+            parte del límite natural entre las provincias de
+            Neuquén y Mendoza. La localidad es atravesada por
+            la emblemática Ruta Nacional 40.
+        </p>
 
-        <div class="destacado">
-            <p><strong>📍 Contexto:</strong> Este camino es uno de los accesos de tierra que se usan para llegar a la zona de las Barrancas, sin asfaltar en gran parte de su recorrido. Si te interesa más sobre el lugar, en el blog tengo <a href="barrancas-neuquen.html">una guía completa para visitarlas</a>.</p>
+        <div class="datos">
+
+            <div class="tarjeta">
+                <h3>Provincia</h3>
+                <p>Neuquén</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Departamento</h3>
+                <p>Pehuenches</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Ruta principal</h3>
+                <p>Ruta Nacional 40</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Aniversario</h3>
+                <p>1 de agosto</p>
+            </div>
+
         </div>
+    </section>
 
-        <hr>
+    <section id="historia">
+        <h2>Historia de Barrancas</h2>
 
-        <!-- ===== SECCIÓN DE COMENTARIOS ===== -->
-        <h2>💬 Comentarios</h2>
-        <div id="comments-section">
-            <script src="https://utteranc.es/client.js"
-                repo="arnaldomendez5/mi-blog-universitario"
-                issue-term="pathname"
-                theme="github-light"
-                crossorigin="anonymous"
-                async>
-            </script>
-            <p style="color: #888; font-size: 0.9rem;">
-                💡 Los comentarios se cargan desde GitHub. Inicia sesión para participar.
-            </p>
+        <p>
+            Los antecedentes institucionales de Barrancas
+            se remontan a 1901, cuando comenzaron a funcionar
+            la escuela, la comisaría y el Registro Civil.
+        </p>
+
+        <p>
+            En diciembre de 1914, un importante desastre
+            natural relacionado con el desborde de la laguna
+            Cari Lauquen provocó una inundación que destruyó
+            gran parte del antiguo poblado.
+        </p>
+
+        <p>
+            La comunidad logró reconstruirse y continuar
+            creciendo. El 30 de mayo de 1969 se creó la
+            Comisión de Fomento y el 1 de agosto de 1972
+            Barrancas fue reconocida oficialmente como pueblo.
+        </p>
+    </section>
+
+    <section id="naturaleza">
+        <h2>Naturaleza y paisajes</h2>
+
+        <p>
+            El entorno de Barrancas forma parte de los paisajes
+            característicos del norte neuquino. Sus montañas,
+            ríos, valles y extensos espacios naturales ofrecen
+            oportunidades para conocer la región.
+        </p>
+
+        <div class="galeria">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e"
+                 alt="Paisaje de montaña">
+
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+                 alt="Montañas">
+
+            <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716"
+                 alt="Paisaje natural">
         </div>
-        <!-- ===== FIN COMENTARIOS ===== -->
+    </section>
 
-        <hr>
-        <p><a href="../index.html">← Volver al inicio</a></p>
-    </article>
+    <section id="cultura">
+        <h2>Cultura y tradiciones</h2>
+
+        <p>
+            La identidad de Barrancas está vinculada a la
+            historia de sus pobladores, las actividades rurales,
+            las tradiciones criollas y la cultura del norte
+            neuquino.
+        </p>
+
+        <p>
+            El trabajo de los crianceros, las costumbres
+            familiares y las celebraciones populares forman
+            parte de la identidad de esta comunidad.
+        </p>
+    </section>
+
+    <section>
+        <h2>Un lugar para conocer</h2>
+
+        <p>
+            Barrancas representa una parte importante de la
+            historia y la identidad del norte de Neuquén.
+            Su ubicación sobre la Ruta Nacional 40 y su
+            cercanía con distintos atractivos naturales
+            la convierten en un punto de interés para quienes
+            recorren la Patagonia.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <p>Barrancas · Neuquén · Argentina</p>
+    <p>Una mirada al norte de nuestra Patagonia.</p>
+</footer>
+
 </body>
 </html>
