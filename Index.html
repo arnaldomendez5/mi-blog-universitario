@@ -1,476 +1,245 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BLOG ARNALDO · Apuntes, código y proyectos</title>
-  <style>
-    :root {
-      --bg: #0a0a0c;
-      --surface: #121216;
-      --surface-elevated: #18181e;
-      --border: #26262f;
-      --border-accent: rgba(225, 29, 72, 0.45);
-      --text: #ededf2;
-      --text-muted: #9898a6;
-      --accent: #e11d48;
-      --accent-soft: rgba(225, 29, 72, 0.12);
-      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 2rem 1.25rem 4rem;
-    }
-
-    /* Iconos SVG inline profesionales */
-    .icon {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      stroke-width: 1.75;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      flex-shrink: 0;
-    }
-
-    .icon-sm {
-      width: 15px;
-      height: 15px;
-    }
-
-    .icon-accent {
-      color: var(--accent);
-    }
-
-    /* Header */
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 1.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-size: clamp(1.65rem, 3.5vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .status-badge {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    .brand-subtitle {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.35rem;
-    }
-
-    .hero-banner {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      margin-bottom: 1.35rem;
-      background: var(--surface);
-    }
-
-    .hero-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 380px;
-      object-fit: cover;
-    }
-
-    /* Navegación */
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.55rem 0.95rem;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: all 0.18s ease;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--text);
-      border-color: var(--border-accent);
-      background: var(--accent-soft);
-    }
-
-    nav a.active .icon,
-    nav a:hover .icon {
-      color: var(--accent);
-    }
-
-    /* Secciones */
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.6rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .section-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .section-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Cita Manifiesto */
-    blockquote.manifesto {
-      position: relative;
-      padding: 1.1rem 1.35rem;
-      background: var(--surface-elevated);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 8px 8px 0;
-      color: #d6d6e0;
-      font-size: 0.97rem;
-    }
-
-    blockquote.manifesto p + p {
-      margin-top: 0.85rem;
-    }
-
-    /* Mensajes de estado */
-    .state-notice {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      padding: 0.85rem 1rem;
-      background: var(--surface-elevated);
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    footer strong {
-      color: var(--text);
-      font-family: var(--font-mono);
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 5, 8, 0.92);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lightbox.open {
-      display: flex;
-    }
-
-    .lb-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 42px;
-      height: 42px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>💀 BLOG ARNALDO</title>
+<link rel="icon" href="favicon.ico" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="description" content="Apuntes universitarios, programación, IA, electrónica y proyectos sin filtro." />
+<meta name="keywords" content="blog, programación, HTML, CSS, JavaScript, universidad, biofísica, IA, electrónica, proyectos" />
+<meta name="author" content="Arnaldo Méndez" />
+<meta property="og:title" content="🔥 BLOG ARNALDO" />
+<meta property="og:description" content="Ideas, proyectos y apuntes universitarios." />
+<meta property="og:type" content="website" />
+<!-- Si podés, poné acá la URL completa: https://tu-sitio/img/portada.jpg -->
+<meta property="og:image" content="img/portada.jpg" />
+<meta name="theme-color" content="#000000" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528178299885468" crossorigin="anonymous"></script>
+<style>
+:root{--v:#ff1744;--t:#f5c4cb;--l:#5c0b18;--p:rgba(14,0,3,.93)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:'Courier New',Courier,monospace;color:var(--t);line-height:1.7;padding:0 1rem 2rem;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+#lluvia{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
+.header,.nav,.tarjeta{width:100%;max-width:1200px;background:var(--p);border:1px solid var(--l)}
+.header{border-bottom:3px solid var(--v);padding:2rem;margin-bottom:2rem}
+.header-fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+.header h1{font-size:3rem;line-height:1.1;text-transform:uppercase;color:var(--v);text-shadow:0 0 12px var(--v)}
+.header .sub{font-size:.9rem;border:1px solid var(--v);padding:.3rem 1.2rem}
+.header img{width:100%;max-height:200px;object-fit:cover;margin-top:1rem;border:1px solid var(--l);filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3)}
+.nav{padding:.8rem 2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin-bottom:2rem}
+a{color:var(--v)}
+.nav a{text-decoration:none;font-weight:bold;padding:.2rem .4rem}
+.nav a:hover,.galeria-vermas:hover{background:var(--v);color:#000}
+.container{max-width:1200px;width:100%}
+.tarjeta{padding:2rem;margin-bottom:2rem}
+.tarjeta h2{font-size:1.7rem;color:var(--v);border-bottom:1px solid var(--l);padding-bottom:.5rem;margin-bottom:1.2rem;line-height:1.3}
+.tarjeta p{margin-bottom:.8rem}
+.tarjeta p:last-child{margin-bottom:0}
+.galeria-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.8rem}
+.galeria-item{overflow:hidden;border:1px solid var(--l);aspect-ratio:1/1;cursor:pointer;background:#000;display:block}
+.galeria-item img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3);transition:.3s}
+.galeria-item:hover{border-color:var(--v)}
+.galeria-item:hover img{filter:none;transform:scale(1.08)}
+.galeria-vermas{display:block;width:fit-content;margin:1.5rem auto 0;border:1px solid var(--v);padding:.7rem 2rem;text-decoration:none}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:999;align-items:center;justify-content:center;padding:2rem}
+.lightbox.activo{display:flex}
+.lightbox img{max-width:100%;max-height:85vh;border:2px solid var(--v);box-shadow:0 0 50px rgba(255,23,68,.3)}
+.lb-btn{position:absolute;font-size:2rem;color:var(--v);background:#000;border:1px solid var(--v);width:50px;height:50px;cursor:pointer;font-family:inherit}
+.lb-btn:hover{background:var(--v);color:#000}
+#lb-cerrar{top:1.2rem;right:1.5rem;width:45px;height:45px}
+#lb-prev,#lb-next{top:50%;transform:translateY(-50%)}
+#lb-prev{left:1rem}#lb-next{right:1rem}
+#lista-articulos{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.post-preview{background:#000;border:1px solid var(--l);padding:1.5rem;transition:.2s}
+.post-preview:hover{border-color:var(--v);transform:translateY(-3px)}
+.post-preview h2{font-size:1.2rem;border:none;padding:0;margin-bottom:.6rem}
+.post-preview h2 a{text-decoration:none}
+.post-preview .resumen{font-size:.95rem;margin-bottom:1rem}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.fecha{font-size:.8rem}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem}
+.etiqueta{border:1px solid var(--l);padding:.15rem .7rem;font-size:.75rem;color:var(--v)}
+.tarjeta iframe[src*="soundcloud"]{display:block;border:1px solid var(--l)}
+.footer{width:100%;text-align:center;padding:1rem;background:var(--p);font-size:.85rem}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+@media (max-width:700px){
+.header h1{font-size:2.2rem}.header,.tarjeta{padding:1.2rem}
+#lista-articulos{grid-template-columns:1fr}
+.galeria-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem}
+.nav{gap:.8rem;padding:.6rem}.nav a{font-size:.9rem}
+.lb-btn{width:40px;height:40px;font-size:1.5rem}
+.tarjeta iframe[src*="soundcloud"]{height:320px}
+#lb-cerrar{top:.6rem;right:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand-bar">
-        <h1 class="brand-title">
-          <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-            <polyline points="4 17 10 11 4 5"></polyline>
-            <line x1="12" y1="19" x2="20" y2="19"></line>
-          </svg>
-          BLOGARNALDO
-        </h1>
-        <span class="status-badge">
-          <span class="status-dot"></span>
-          soyunvirus.com.ar
-        </span>
-      </div>
+<canvas id="lluvia" aria-hidden="true"></canvas>
 
-      <p class="brand-subtitle">
-        Bitácora de apuntes, desarrollo de software y proyectos independientes.
-      </p>
-
-      <div class="hero-banner">
-        <img src="portada.jpg" alt="Portada editorial de Blog Arnaldo" />
-      </div>
-
-      <nav aria-label="Navegación principal">
-        <a href="index.html" class="active">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
-          </svg>
-          Inicio
-        </a>
-        <a href="galeria.html">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <polyline points="21 15 16 10 5 21"></polyline>
-          </svg>
-          Galería
-        </a>
-        <a href="contacto.html">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <polyline points="22 6 12 13 2 6"></polyline>
-          </svg>
-          Contacto
-        </a>
-        <a href="privacidad.html">
-          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          Privacidad
-        </a>
-      </nav>
-    </header>
-
-    <main>
-      <!-- Manifiesto -->
-      <section aria-labelledby="titulo-manifiesto">
-        <div class="section-header">
-          <h2 class="section-title" id="titulo-manifiesto">
-            <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="3"></circle>
-              <line x1="12" y1="2" x2="12" y2="6"></line>
-              <line x1="12" y1="18" x2="12" y2="22"></line>
-              <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
-              <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
-              <line x1="2" y1="12" x2="6" y2="12"></line>
-              <line x1="18" y1="12" x2="22" y2="12"></line>
-              <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
-              <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
-            </svg>
-            Manifiesto
-          </h2>
-        </div>
-
-        <blockquote class="manifesto">
-          <p>
-            «Tal vez los seres humanos seamos, en esencia, análogos a un virus. Un virus es una entidad incapaz de replicarse por sí misma; depende por completo de las células que coloniza.
-          </p>
-          <p>
-            A lo largo de la historia hemos mantenido una relación parasitaria con nuestro entorno: expandimos nuestra población sin freno, alteramos el equilibrio térmico de la biósfera mediante el desarrollo técnico-industrial y provocamos la extinción irreversible de especies enteras de flora y fauna.»
-          </p>
-        </blockquote>
-      </section>
-
-      <!-- Galería -->
-      <section aria-labelledby="titulo-galeria">
-        <div class="section-header">
-          <h2 class="section-title" id="titulo-galeria">
-            <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-            </svg>
-            Registro visual
-          </h2>
-          <a href="galeria.html" class="section-link">
-            Explorar archivo completo
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </a>
-        </div>
-        <div id="galeria-preview"></div>
-      </section>
-
-      <!-- Playlist -->
-      <section aria-labelledby="titulo-playlist">
-        <div class="section-header">
-          <h2 class="section-title" id="titulo-playlist">
-            <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 18V5l12-2v13"></path>
-              <circle cx="6" cy="18" r="3"></circle>
-              <circle cx="18" cy="16" r="3"></circle>
-            </svg>
-            Frecuencia sonora
-          </h2>
-        </div>
-        <div id="playlist-container"></div>
-      </section>
-
-      <!-- Últimos artículos -->
-      <section aria-labelledby="titulo-articulos">
-        <div class="section-header">
-          <h2 class="section-title" id="titulo-articulos">
-            <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-            </svg>
-            Publicaciones recientes
-          </h2>
-        </div>
-
-        <div id="articulos-lista">
-          <p class="state-notice">Sincronizando entradas del repositorio...</p>
-        </div>
-
-        <noscript>
-          <p class="state-notice">
-            Habilitá JavaScript en tu navegador para cargar el índice de publicaciones.
-          </p>
-        </noscript>
-      </section>
-
-      <!-- Comentarios -->
-      <section aria-labelledby="titulo-comentarios">
-        <div class="section-header">
-          <h2 class="section-title" id="titulo-comentarios">
-            <svg class="icon icon-accent" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Debate y aportes
-          </h2>
-        </div>
-
-        <div id="comentarios-container">
-          <p class="state-notice">
-            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-            </svg>
-            Iniciá sesión con tu cuenta de GitHub para participar en la conversación.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <span>© 2026 <strong>N4N01944</strong> · Todos los derechos reservados</span>
-      <span>Código y pensamiento abierto</span>
-    </footer>
+<header class="header">
+  <div class="header-fila">
+    <h1>🔥 BLOG<br/>ARNALDO</h1>
+    <div class="sub">Apuntes, código y proyectos</div>
   </div>
+  <img src="img/portada.jpg" alt="Portada del blog" />
+</header>
 
-  <!-- Visor Lightbox con iconos SVG -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen">
-    <button class="lb-btn" id="lb-prev" aria-label="Imagen anterior">
-      <svg class="icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-    </button>
-    <img id="lb-img" src="" alt="Vista ampliada" />
-    <button class="lb-btn" id="lb-next" aria-label="Imagen siguiente">
-      <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
-    </button>
-    <button class="lb-btn" id="lb-close" aria-label="Cerrar visor">
-      <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-    </button>
-  </div>
+<nav class="nav">
+  <a href="index.html">🏠 Inicio</a>
+  <a href="#galeria">🖼️ Galería</a>
+  <a href="contacto.html">📧 Contacto</a>
+  <a href="privacidad.html">🔒 Privacidad</a>
+</nav>
+
+<main class="container">
+
+  <section class="tarjeta">
+    <h2>👊 Bienvenido</h2>
+    <blockquote style="font-style: italic; font-family: Georgia, serif; text-align: center; line-height: 1.9; max-width: 34rem; margin: 2rem auto; border: none;">
+    <p>“Parece que los humanos, efectivamente, somos semejantes a un virus.<br>
+    Un virus es una partícula incapaz de reproducirse por sí misma,<br>
+    sino solo a expensas de células a las que invaden.</p>
+    <p>Históricamente, hemos actuado algo parasitarios con nuestro entorno;<br>
+    como un virus sobre poblamos el planeta,<br>
+    aumentamos la temperatura de la biósfera<br>
+    a causa del desarrollo técnico-industrial y económico;<br>
+    somos incluso responsables de haber extinguido<br>
+    especies completas de fauna y flora.”</p>
+    </blockquote>
+  </section>
+
+  <section class="tarjeta" id="galeria">
+    <h2>🖼️ Galería</h2>
+    <div class="galeria-grid" id="galeria-grid"></div>
+    <a href="galeria.html" class="galeria-vermas">Ver más →</a>
+  </section>
+
+  <section class="tarjeta">
+    <h2>🎧 Playlist</h2>
+    <iframe width="100%" height="450" scrolling="no" frameborder="no" loading="lazy" allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnano1944%2Fsets%2Fsoyunvirus-com-ar&color=%23ff1744&hide_related=true&show_comments=false&show_teaser=false&visual=false"
+      title="Playlist soyunvirus.com.ar en SoundCloud"></iframe>
+  </section>
+
+  <section class="tarjeta">
+    <h2>⚡ Últimos artículos</h2>
+    <div id="lista-articulos">
+      <p>Cargando artículos...</p>
+    </div>
+    <noscript><p>Para ver la lista de artículos activá JavaScript en tu navegador.</p></noscript>
+  </section>
+
+  <section class="tarjeta">
+    <h2>💬 Comentarios</h2>
+    <script src="https://utteranc.es/client.js" repo="arnaldomendez5/mi-blog-universitario" issue-term="pathname" theme="github-dark" crossorigin="anonymous" async></script>
+    <p>Iniciá sesión con GitHub para dejar un comentario.</p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <strong>N4N01944</strong></p>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button class="lb-btn" id="lb-prev" aria-label="Anterior">‹</button>
+  <button class="lb-btn" id="lb-cerrar" aria-label="Cerrar">✕</button>
+  <img src="" alt="" id="lb-img" />
+  <button class="lb-btn" id="lb-next" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+// Agregá cada foto nueva acá: ruta dentro de img/ y una descripción corta.
+// Editá las descripciones (alt) para que digan lo que realmente se ve.
+const imagenesGaleria = [
+  { src: "img/portada.jpg", alt: "Imagen de portada del blog" },
+  { src: "img/WORLD.JPG", alt: "WORLD" },
+  { src: "img/SISTEMA.jpg", alt: "SISTEMA" },
+  { src: "img/free-photo-of-rave-lasers(1).jpg", alt: "Rayos láser en una fiesta" },
+  { src: "img/camino-barrancas-neuquen.jpg", alt: "Camino en Barrancas, Neuquén" }
+];
+
+const PREVIEW = 4; // cuántas se muestran en el inicio
+const fotos = imagenesGaleria.slice(0, PREVIEW);
+const grid = document.getElementById("galeria-grid");
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lb-img");
+let actual = 0;
+
+fotos.forEach((f, i) => {
+  const b = document.createElement("button");
+  b.className = "galeria-item";
+  b.setAttribute("aria-label", "Ampliar: " + f.alt);
+  const img = document.createElement("img");
+  img.src = f.src; img.alt = f.alt; img.loading = "lazy";
+  b.appendChild(img);
+  b.onclick = () => abrir(i);
+  grid.appendChild(b);
+});
+
+function mostrar(i){ actual = (i + fotos.length) % fotos.length; lbImg.src = fotos[actual].src; lbImg.alt = fotos[actual].alt; }
+function abrir(i){ mostrar(i); lb.classList.add("activo"); document.getElementById("lb-cerrar").focus(); }
+function cerrar(){ lb.classList.remove("activo"); lbImg.src = ""; }
+
+document.getElementById("lb-cerrar").onclick = cerrar;
+document.getElementById("lb-prev").onclick = e => { e.stopPropagation(); mostrar(actual - 1); };
+document.getElementById("lb-next").onclick = e => { e.stopPropagation(); mostrar(actual + 1); };
+lb.onclick = e => { if (e.target === lb) cerrar(); };
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("activo")) return;
+  if (e.key === "Escape") cerrar();
+  if (e.key === "ArrowLeft") mostrar(actual - 1);
+  if (e.key === "ArrowRight") mostrar(actual + 1);
+});
+
+// Artículos desde entradas/lista.json
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("entradas/lista.json")
+  .then(r => r.json())
+  .then(datos => {
+    datos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+    const lista = document.getElementById("lista-articulos");
+    lista.innerHTML = datos.map(p => `
+      <article class="post-preview">
+        <h2><a href="entradas/${esc(p.archivo)}">${esc(p.titulo)}</a></h2>
+        <p class="resumen">${esc(p.resumen)}</p>
+        <div class="meta">
+          <span class="fecha">📅 ${new Date(p.fecha).toLocaleDateString("es-AR")}</span>
+          <div class="etiquetas">${(p.etiquetas || []).map(e => `<span class="etiqueta">#${esc(e)}</span>`).join("")}</div>
+        </div>
+      </article>`).join("");
+  })
+  .catch(() => {
+    document.getElementById("lista-articulos").innerHTML =
+      `<p>💀 ERROR: no se pudieron cargar los artículos.</p>`;
+  });
+
+// Lluvia de caracteres
+const c = document.getElementById("lluvia");
+const x = c.getContext("2d");
+const letras = "アイウエオカキクケコサシスセソ0123456789";
+const t = 16;
+let gotas = [];
+function ajustar(){
+  c.width = innerWidth; c.height = innerHeight;
+  gotas = Array.from({ length: Math.ceil(c.width / t) }, () => Math.random() * c.height / t);
+}
+function dibujar(){
+  x.fillStyle = "rgba(0,0,0,.08)";
+  x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = "#ff1744";
+  x.font = t + "px monospace";
+  gotas.forEach((y, i) => {
+    x.fillText(letras[Math.floor(Math.random() * letras.length)], i * t, y * t);
+    gotas[i] = (y * t > c.height && Math.random() > .97) ? 0 : y + 1;
+  });
+}
+ajustar();
+addEventListener("resize", ajustar);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(dibujar, 60);
+</script>
+
+<script data-goatcounter="https://al2pe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
