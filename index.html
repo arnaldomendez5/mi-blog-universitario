@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>💀 BLOG ARNALDO</title>
+<title>BLOG ARNALDO</title>
 <link rel="icon" href="favicon.ico" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta name="description" content="Apuntes universitarios, programación, IA, electrónica y proyectos sin filtro." />
 <meta name="keywords" content="blog, programación, HTML, CSS, JavaScript, universidad, biofísica, IA, electrónica, proyectos" />
 <meta name="author" content="Arnaldo Méndez" />
-<meta property="og:title" content="🔥 BLOG ARNALDO" />
+<meta property="og:title" content="BLOG ARNALDO" />
 <meta property="og:description" content="Ideas, proyectos y apuntes universitarios." />
 <meta property="og:type" content="website" />
-<!-- Si podés, poné acá la URL completa: https://tu-sitio/img/portada.jpg -->
-<meta property="og:image" content="img/portada.jpg" />
+<!-- Si podés, poné acá la URL completa: https://tu-sitio/img/file_000000009540720eba54e16e68d6cd7b.png.jpeg -->
+<meta property="og:image" content="img/file_000000009540720eba54e16e68d6cd7b.png.jpeg" />
 <meta name="theme-color" content="#000000" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528178299885468" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=IM+Fell+English:ital@1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
 <style>
 :root{--v:#ff1744;--t:#f5c4cb;--l:#5c0b18;--p:rgba(14,0,3,.93)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;font-family:'Courier New',Courier,monospace;color:var(--t);line-height:1.7;padding:0 1rem 2rem;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+body{background:#000;font-family:'Share Tech Mono','Courier New',monospace;color:var(--t);line-height:1.7;padding:0 1rem 2rem;min-height:100vh;display:flex;flex-direction:column;align-items:center}
 #lluvia{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
 .header,.nav,.tarjeta{width:100%;max-width:1200px;background:var(--p);border:1px solid var(--l)}
 .header{border-bottom:3px solid var(--v);padding:2rem;margin-bottom:2rem}
@@ -73,31 +74,37 @@ a{color:var(--v)}
 #lb-cerrar{top:.6rem;right:.6rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ico{width:1em;height:1em;vertical-align:-.12em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter}
+.header h1,.tarjeta h2,.post-preview h2,.nav a{font-family:'Grenze Gotisch',Georgia,serif;letter-spacing:1px}
+.header h1{font-size:4.2rem;text-transform:none}
+.tarjeta h2{font-size:2.2rem}.post-preview h2{font-size:1.6rem}.nav a{font-size:1.35rem}
+@media (max-width:700px){.header h1{font-size:3rem}.nav a{font-size:1.15rem}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="craneo" viewBox="0 0 24 24"><path d="M12 2C7 2 3 5.5 3 10.5c0 3 1.5 5 3.5 6V21h3v-2h1v2h3v-2h1v2h3v-4.500c2-1 3.500-3 3.500-6C21 5.500 17 2 12 2zM6.500 10l4 1.500-1 2.500-3-1zM17.500 10l-4 1.500 1 2.500 3-1zM12 14l-1 2.500h2z"/></symbol><symbol id="ojo" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 8c-2 2.500-2 5.500 0 8 2-2.500 2-5.500 0-8z"/></symbol><symbol id="sobre" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 9L22 5M2 19l7-8M22 19l-7-8"/></symbol><symbol id="candado" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 14v4"/></symbol><symbol id="onda" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 3v18M14 7v10M18 5v14M22 11v2"/></symbol><symbol id="rayo" viewBox="0 0 24 24"><path d="M14 2L4 14h7l-2 8 11-13h-7z"/></symbol><symbol id="voz" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM8 9l3 3M11 9l-3 3M14 12h3"/></symbol></svg>
 <canvas id="lluvia" aria-hidden="true"></canvas>
 
 <header class="header">
   <div class="header-fila">
-    <h1>🔥 BLOG<br/>ARNALDO</h1>
+    <h1><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Blog<br/>Arnaldo</h1>
     <div class="sub">Apuntes, código y proyectos</div>
   </div>
   <img src="img/file_000000009540720eba54e16e68d6cd7b.png.jpeg" alt="Portada del blog" />
 </header>
 
 <nav class="nav">
-  <a href="index.html">🏠 Inicio</a>
-  <a href="#galeria">🖼️ Galería</a>
-  <a href="contacto.html">📧 Contacto</a>
-  <a href="privacidad.html">🔒 Privacidad</a>
+  <a href="index.html"><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Inicio</a>
+  <a href="#galeria"><svg class="ico" aria-hidden="true"><use href="#ojo"/></svg>Galería</a>
+  <a href="contacto.html"><svg class="ico" aria-hidden="true"><use href="#sobre"/></svg>Contacto</a>
+  <a href="privacidad.html"><svg class="ico" aria-hidden="true"><use href="#candado"/></svg>Privacidad</a>
 </nav>
 
 <main class="container">
 
   <section class="tarjeta">
-    <h2>👊 Bienvenido</h2>
-    <blockquote style="font-style: italic; font-family: Georgia, serif; text-align: center; line-height: 1.9; max-width: 34rem; margin: 2rem auto; border: none;">
+    <h2><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Bienvenido</h2>
+    <blockquote style="font-style: italic; font-family: 'IM Fell English', Georgia, serif; font-size: 1.2rem; text-align: center; line-height: 1.9; max-width: 34rem; margin: 2rem auto; border: none;">
     <p>“Parece que los humanos, efectivamente, somos semejantes a un virus.<br>
     Un virus es una partícula incapaz de reproducirse por sí misma,<br>
     sino solo a expensas de células a las que invaden.</p>
@@ -111,20 +118,20 @@ a{color:var(--v)}
   </section>
 
   <section class="tarjeta" id="galeria">
-    <h2>🖼️ Galería</h2>
+    <h2><svg class="ico" aria-hidden="true"><use href="#ojo"/></svg>Galería</h2>
     <div class="galeria-grid" id="galeria-grid"></div>
     <a href="galeria.html" class="galeria-vermas">Ver más →</a>
   </section>
 
   <section class="tarjeta">
-    <h2>🎧 Playlist</h2>
+    <h2><svg class="ico" aria-hidden="true"><use href="#onda"/></svg>Playlist</h2>
     <iframe width="100%" height="450" scrolling="no" frameborder="no" loading="lazy" allow="autoplay"
       src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnano1944%2Fsets%2Fsoyunvirus-com-ar&color=%23ff1744&hide_related=true&show_comments=false&show_teaser=false&visual=false"
       title="Playlist soyunvirus.com.ar en SoundCloud"></iframe>
   </section>
 
   <section class="tarjeta">
-    <h2>⚡ Últimos artículos</h2>
+    <h2><svg class="ico" aria-hidden="true"><use href="#rayo"/></svg>Últimos artículos</h2>
     <div id="lista-articulos">
       <p>Cargando artículos...</p>
     </div>
@@ -132,7 +139,7 @@ a{color:var(--v)}
   </section>
 
   <section class="tarjeta">
-    <h2>💬 Comentarios</h2>
+    <h2><svg class="ico" aria-hidden="true"><use href="#voz"/></svg>Comentarios</h2>
     <script src="https://utteranc.es/client.js" repo="arnaldomendez5/mi-blog-universitario" issue-term="pathname" theme="github-dark" crossorigin="anonymous" async></script>
     <p>Iniciá sesión con GitHub para dejar un comentario.</p>
   </section>
@@ -153,7 +160,7 @@ a{color:var(--v)}
 // Agregá cada foto nueva acá: ruta dentro de img/ y una descripción corta.
 // Editá las descripciones (alt) para que digan lo que realmente se ve.
 const imagenesGaleria = [
-  { src: "img/portada.jpg", alt: "Imagen de portada del blog" },
+  { src: "img/file_000000009540720eba54e16e68d6cd7b.png.jpeg", alt: "Imagen de portada del blog" },
   { src: "img/WORLD.JPG", alt: "WORLD" },
   { src: "img/SISTEMA.jpg", alt: "SISTEMA" },
   { src: "img/free-photo-of-rave-lasers(1).jpg", alt: "Rayos láser en una fiesta" },
@@ -205,14 +212,14 @@ fetch("entradas/lista.json")
         <h2><a href="entradas/${esc(p.archivo)}">${esc(p.titulo)}</a></h2>
         <p class="resumen">${esc(p.resumen)}</p>
         <div class="meta">
-          <span class="fecha">📅 ${new Date(p.fecha).toLocaleDateString("es-AR")}</span>
+          <span class="fecha">${new Date(p.fecha).toLocaleDateString("es-AR")}</span>
           <div class="etiquetas">${(p.etiquetas || []).map(e => `<span class="etiqueta">#${esc(e)}</span>`).join("")}</div>
         </div>
       </article>`).join("");
   })
   .catch(() => {
     document.getElementById("lista-articulos").innerHTML =
-      `<p>💀 ERROR: no se pudieron cargar los artículos.</p>`;
+      `<p>ERROR: no se pudieron cargar los artículos.</p>`;
   });
 
 // Lluvia de caracteres
