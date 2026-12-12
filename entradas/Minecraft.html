@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOXELCRAFT // Guía de Supervivencia, Biomas y Crafteo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --voxel-bg: #111315;
+      --voxel-panel: #1b1e23;
+      --voxel-panel-light: #252930;
+      --voxel-border-light: #4b525e;
+      --voxel-border-dark: #090a0c;
+      --voxel-grass: #4fa83d;
+      --voxel-grass-dark: #2f6e22;
+      --voxel-dirt: #7c5133;
+      --voxel-stone: #7d828a;
+      --voxel-redstone: #e62222;
+      --voxel-nether: #a82424;
+      --voxel-gold: #f5b82e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--voxel-bg);
+      color: #f3f4f6;
+      font-family: 'Space Grotesk', sans-serif;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+      line-height: 1.5;
+    }
+
+    .font-mono-voxel {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Bordes tipo bloque / inventario voxel */
+    .voxel-box {
+      background-color: var(--voxel-panel);
+      border-top: 3px solid var(--voxel-border-light);
+      border-left: 3px solid var(--voxel-border-light);
+      border-right: 3px solid var(--voxel-border-dark);
+      border-bottom: 3px solid var(--voxel-border-dark);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .voxel-inset {
+      background-color: #101215;
+      border-top: 3px solid #07080a;
+      border-left: 3px solid #07080a;
+      border-right: 3px solid #383e47;
+      border-bottom: 3px solid #383e47;
+    }
+
+    .voxel-btn {
+      background-color: #2b3038;
+      border-top: 3px solid #59616e;
+      border-left: 3px solid #59616e;
+      border-right: 3px solid #0a0b0d;
+      border-bottom: 3px solid #0a0b0d;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .voxel-btn:hover {
+      background-color: #363c46;
+    }
+
+    .voxel-btn:active {
+      transform: translateY(2px);
+      border-top: 3px solid #0a0b0d;
+      border-left: 3px solid #0a0b0d;
+      border-right: 3px solid #59616e;
+      border-bottom: 3px solid #59616e;
+    }
+
+    .voxel-btn-active {
+      background-color: #3d7a2f !important;
+      border-top: 3px solid #76cc62 !important;
+      border-left: 3px solid #76cc62 !important;
+      border-right: 3px solid #183612 !important;
+      border-bottom: 3px solid #183612 !important;
+      color: #ffffff !important;
+    }
+
+    .voxel-btn-nether.voxel-btn-active {
+      background-color: #9e2222 !important;
+      border-top: 3px solid #f05a5a !important;
+      border-left: 3px solid #f05a5a !important;
+      border-right: 3px solid #420909 !important;
+      border-bottom: 3px solid #420909 !important;
+    }
+
+    .voxel-btn-redstone.voxel-btn-active {
+      background-color: #b51d1d !important;
+      border-top: 3px solid #ff6b6b !important;
+      border-left: 3px solid #ff6b6b !important;
+      border-right: 3px solid #470808 !important;
+      border-bottom: 3px solid #470808 !important;
+    }
+
+    /* Celdas de la cuadrícula de crafteo 3x3 */
+    .craft-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #8b8b8b;
+      border-top: 3px solid #373737;
+      border-left: 3px solid #373737;
+      border-right: 3px solid #ffffff;
+      border-bottom: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+    }
+
+    .craft-result-slot {
+      background-color: #8b8b8b;
+      border-top: 4px solid #373737;
+      border-left: 4px solid #373737;
+      border-right: 4px solid #ffffff;
+      border-bottom: 4px solid #ffffff;
+    }
+
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Checklist personalizado */
+    .tip-check:checked + .tip-label {
+      text-decoration: line-through;
+      color: #9ca3af;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Barra Superior de Estado Voxel -->
+  <div class="bg-[#0b0d0f] border-b-2 border-[#252930] text-xs font-mono-voxel text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <canvas id="topIconCanvas" width="16" height="16" class="pixelated"></canvas>
+        <span class="text-emerald-400 font-semibold">MUNDO VOXEL // SUPERVIVENCIA &amp; CONSTRUCCIÓN</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>MODO: <strong class="text-amber-400">SURVIVAL</strong></span>
+        <span class="text-gray-600">|</span>
+        <span>GRILLA: <strong class="text-gray-200">3×3</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Principal y Navegación Voxel -->
+  <header id="inicio" class="bg-gradient-to-b from-[#1a2419] via-[#15181c] to-[#111315] border-b-4 border-[#08090b]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#2b3038] border-2 border-[#4b525e] text-xs font-mono-voxel text-lime-300">
+            <span>BLOQUES</span>
+            <span>■</span>
+            <span>EXPLORACIÓN</span>
+            <span>■</span>
+            <span>REDSTONE</span>
+          </div>
+          <h1 class="font-pixel text-2xl sm:text-3xl md:text-4xl text-white tracking-wide drop-shadow-[0_4px_0_#090a0c]">
+            VOXEL<span class="text-[#5cd647]">CRAFT</span>
+          </h1>
+          <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+            Manual interactivo en español para sobrevivir la primera noche, recorrer biomas peligrosos, dominar la mesa de crafteo de 3×3 y automatizar circuitos con Redstone.
+          </p>
+        </div>
+
+        <!-- Miniatura de bloque isométrico en Canvas -->
+        <div class="voxel-box p-3 self-start lg:self-auto flex items-center gap-3">
+          <canvas id="heroBlockCanvas" width="72" height="72" class="pixelated shrink-0"></canvas>
+          <div class="font-mono-voxel text-xs space-y-1">
+            <div class="text-white font-bold">BLOQUE DE CÉSPED</div>
+            <div class="text-emerald-400">ID: voxel:grass_block</div>
+            <div class="text-gray-400">Superficie base del Overworld</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación requerida: Inicio, Biomas, Crafteo, Redstone, Guía -->
+      <nav aria-label="Navegación principal" class="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-2 sm:gap-3">
+        <a href="#inicio" class="voxel-btn voxel-btn-active px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-mono-voxel font-bold inline-flex items-center gap-2">
+          <span>[01]</span> Inicio
+        </a>
+        <a href="#biomas" class="voxel-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-mono-voxel font-semibold text-gray-200 inline-flex items-center gap-2">
+          <span>[02]</span> Biomas
+        </a>
+        <a href="#crafteo" class="voxel-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-mono-voxel font-semibold text-gray-200 inline-flex items-center gap-2">
+          <span>[03]</span> Crafteo
+        </a>
+        <a href="#redstone" class="voxel-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-mono-voxel font-semibold text-gray-200 inline-flex items-center gap-2">
+          <span>[04]</span> Redstone
+        </a>
+        <a href="#guia" class="voxel-btn px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-mono-voxel font-semibold text-gray-200 inline-flex items-center gap-2">
+          <span>[05]</span> Guía
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+
+    <!-- SECCIÓN 1: SELECTOR INTERACTIVO DE BIOMAS -->
+    <section id="biomas" class="scroll-mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="font-mono-voxel text-xs uppercase tracking-widest text-emerald-400">Exploración de Dimensiones</span>
+          <h2 class="font-pixel text-lg sm:text-xl text-white mt-1">SELECTOR DE BIOMAS</h2>
+        </div>
+
+        <!-- Botones interactivos de bioma -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Seleccionar bioma">
+          <button
+            type="button"
+            data-biome="overworld"
+            class="biome-btn voxel-btn voxel-btn-active px-3.5 py-2 text-xs sm:text-sm font-mono-voxel font-bold cursor-pointer"
+          >
+            Overworld
+          </button>
+          <button
+            type="button"
+            data-biome="cavernas"
+            class="biome-btn voxel-btn voxel-btn-redstone px-3.5 py-2 text-xs sm:text-sm font-mono-voxel font-bold text-gray-200 cursor-pointer"
+          >
+            Cavernas y Redstone
+          </button>
+          <button
+            type="button"
+            data-biome="nether"
+            class="biome-btn voxel-btn voxel-btn-nether px-3.5 py-2 text-xs sm:text-sm font-mono-voxel font-bold text-gray-200 cursor-pointer"
+          >
+            Nether
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel del Bioma Activo -->
+      <div class="voxel-box p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5">
+          <div class="voxel-inset p-3">
+            <canvas id="biomeCanvas" width="420" height="260" class="w-full h-auto pixelated block"></canvas>
+          </div>
+          <div id="biomeCaption" class="mt-2 font-mono-voxel text-xs text-gray-400 flex items-center justify-between">
+            <span>ESCENA VOXEL GENERADA EN CANVAS</span>
+            <span id="biomeCoord" class="text-emerald-400">Y: +64</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="biomeTag" class="px-2.5 py-1 text-xs font-mono-voxel font-bold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300">
+              DIMENSIÓN PRINCIPAL
+            </span>
+            <span id="biomeDanger" class="px-2.5 py-1 text-xs font-mono-voxel bg-black/40 border border-white/10 text-amber-300">
+              Riesgo: Moderado de noche
+            </span>
+          </div>
+
+          <h3 id="biomeTitle" class="text-2xl sm:text-3xl font-bold text-white">
+            Overworld — Bosques y Praderas
+          </h3>
+
+          <p id="biomeDesc" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+            El entorno ideal para comenzar tu partida. Combina árboles de madera abundante, pastizales fértiles, animales pacíficos para obtener alimento y afloramientos rocosos donde extraer carbón y piedra inicial.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 font-mono-voxel text-xs">
+            <div class="voxel-inset p-3">
+              <div class="text-gray-400 mb-1">RECURSOS CLAVE</div>
+              <div id="biomeResources" class="text-white font-semibold">Troncos, Lana, Carbón, Hierro</div>
+            </div>
+            <div class="voxel-inset p-3">
+              <div class="text-gray-400 mb-1">AMENAZAS TÍPICAS</div>
+              <div id="biomeThreats" class="text-rose-300 font-semibold">Criaturas nocturnas, Barrancos</div>
+            </div>
+            <div class="voxel-inset p-3">
+              <div class="text-gray-400 mb-1">CONSEJO DE ZONA</div>
+              <div id="biomeTip" class="text-lime-300 font-semibold">Refugio e iluminación antes del anochecer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: SIMULADOR DE CRAFTEO 3x3 -->
+    <section id="crafteo" class="scroll-mt-6">
+      <div class="mb-5">
+        <span class="font-mono-voxel text-xs uppercase tracking-widest text-amber-400">Mesa de Trabajo (3×3)</span>
+        <h2 class="font-pixel text-lg sm:text-xl text-white mt-1">SIMULADOR DE CRAFTEO</h2>
+      </div>
+
+      <div class="voxel-box p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Selector de Recetas -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="font-mono-voxel text-xs text-gray-400 uppercase">Elegí una receta básica:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5" id="recipeSelector">
+            <button
+              type="button"
+              data-recipe="planks"
+              class="recipe-btn voxel-btn voxel-btn-active w-full text-left px-3.5 py-3 font-mono-voxel text-xs sm:text-sm flex items-center justify-between cursor-pointer"
+            >
+              <span class="font-bold">1. Madera (Tablones)</span>
+              <span class="text-xs opacity-80">×4</span>
+            </button>
+            <button
+              type="button"
+              data-recipe="torch"
+              class="recipe-btn voxel-btn w-full text-left px-3.5 py-3 font-mono-voxel text-xs sm:text-sm text-gray-200 flex items-center justify-between cursor-pointer"
+            >
+              <span class="font-bold">2. Antorchas</span>
+              <span class="text-xs text-amber-300">×4</span>
+            </button>
+            <button
+              type="button"
+              data-recipe="pickaxe"
+              class="recipe-btn voxel-btn w-full text-left px-3.5 py-3 font-mono-voxel text-xs sm:text-sm text-gray-200 flex items-center justify-between cursor-pointer"
+            >
+              <span class="font-bold">3. Pico de Piedra</span>
+              <span class="text-xs text-sky-300">×1</span>
+            </button>
+            <button
+              type="button"
+              data-recipe="table"
+              class="recipe-btn voxel-btn w-full text-left px-3.5 py-3 font-mono-voxel text-xs sm:text-sm text-gray-200 flex items-center justify-between cursor-pointer"
+            >
+              <span class="font-bold">4. Mesa de Crafteo</span>
+              <span class="text-xs text-emerald-300">×1</span>
+            </button>
+          </div>
+
+          <div class="voxel-inset p-3.5 font-mono-voxel text-xs text-gray-400 leading-relaxed">
+            Tocá cualquier casilla de la grilla de 3×3 para inspeccionar el ingrediente colocado en esa posición.
+          </div>
+        </div>
+
+        <!-- Cuadrícula 3x3 + Flecha + Resultado -->
+        <div class="lg:col-span-8">
+          <div class="bg-[#c6c6c6] text-[#1f1f1f] border-4 border-[#373737] p-4 sm:p-6 shadow-inner">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-pixel text-xs sm:text-sm text-[#262626]">CRAFTEO 3×3</span>
+              <span id="recipeBadge" class="font-mono-voxel text-xs font-bold px-2.5 py-1 bg-[#373737] text-amber-300">
+                PATRÓN ACTIVO
+              </span>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center gap-5 sm:gap-8">
+              <!-- Grilla 3x3 -->
+              <div id="craftingGrid" class="grid grid-cols-3 gap-1.5 sm:gap-2 w-56 sm:w-64 shrink-0" aria-label="Cuadrícula de crafteo 3 por 3">
+                <!-- 9 celdas generadas por JS -->
+              </div>
+
+              <!-- Flecha de crafteo -->
+              <div class="font-pixel text-2xl sm:text-3xl text-[#373737] rotate-90 md:rotate-0 select-none" aria-hidden="true">
+                ➔
+              </div>
+
+              <!-- Casilla de Resultado -->
+              <div class="flex flex-col items-center gap-2">
+                <div id="resultSlot" class="craft-result-slot w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center relative">
+                  <canvas id="resultCanvas" width="64" height="64" class="pixelated"></canvas>
+                  <span id="resultQty" class="absolute bottom-1 right-1.5 font-pixel text-xs text-white drop-shadow-[2px_2px_0_#111]">4</span>
+                </div>
+                <span id="resultName" class="font-mono-voxel text-xs sm:text-sm font-bold text-[#1f1f1f] text-center">
+                  Tablones de Roble
+                </span>
+              </div>
+            </div>
+
+            <!-- Barra informativa del patrón / casilla seleccionada -->
+            <div class="mt-5 pt-4 border-t-2 border-[#8b8b8b] font-mono-voxel text-xs sm:text-sm text-[#222222] space-y-1">
+              <div id="slotInspector" class="font-bold">
+                Casilla seleccionada: hacé clic en un bloque de la grilla para ver su detalle.
+              </div>
+              <p id="recipeSummary" class="text-xs text-[#3a3a3a]">
+                Colocá 1 troncos en cualquier espacio para obtener 4 tablones básicos de construcción.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: REDSTONE -->
+    <section id="redstone" class="scroll-mt-6">
+      <div class="mb-5">
+        <span class="font-mono-voxel text-xs uppercase tracking-widest text-rose-400">Ingeniería y Automatización</span>
+        <h2 class="font-pixel text-lg sm:text-xl text-white mt-1">CIRCUITOS DE REDSTONE</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <article class="voxel-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono-voxel text-xs px-2 py-0.5 bg-rose-500/20 border border-rose-400/40 text-rose-300">SEÑAL · 0–15</span>
+              <canvas class="redstone-mini pixelated" data-kind="dust" width="32" height="32"></canvas>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Polvo de Redstone</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Transmite energía hasta <strong class="text-rose-300">15 bloques</strong> de distancia. Cada bloque que avanza reduce su potencia en 1 nivel; usá repetidores para restaurar el pulso completo.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 font-mono-voxel text-xs text-gray-400">
+            Ideal para: puertas, trampas y líneas de control.
+          </div>
+        </article>
+
+        <article class="voxel-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono-voxel text-xs px-2 py-0.5 bg-amber-500/20 border border-amber-400/40 text-amber-300">TIEMPO · TICKS</span>
+              <canvas class="redstone-mini pixelated" data-kind="repeater" width="32" height="32"></canvas>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Repetidores y Comparadores</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              El repetidor añade retardos ajustables (de 1 a 4 ticks) y bloquea señales laterales; el comparador lee niveles de contenedor o mide diferencias de señal.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 font-mono-voxel text-xs text-gray-400">
+            Ideal para: relojes, filtros de tolvas y temporizadores.
+          </div>
+        </article>
+
+        <article class="voxel-box p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono-voxel text-xs px-2 py-0.5 bg-sky-500/20 border border-sky-400/40 text-sky-300">MOVIMIENTO · MECÁNICA</span>
+              <canvas class="redstone-mini pixelated" data-kind="piston" width="32" height="32"></canvas>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Pistones y Observadores</h3>
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Los pistones empujan bloques (y los pegajosos también los retraen hasta 12 bloques). Combinados con un observador, detectan cambios de bloque al instante.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-white/10 font-mono-voxel text-xs text-gray-400">
+            Ideal para: granjas automáticas, puentes y pasadizos ocultos.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: GUÍA DE SUPERVIVENCIA + CHECKLIST INTERACTIVO -->
+    <section id="guia" class="scroll-mt-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="font-mono-voxel text-xs uppercase tracking-widest text-lime-400">Progreso del Jugador</span>
+          <h2 class="font-pixel text-lg sm:text-xl text-white mt-1">GUÍA DE SUPERVIVENCIA</h2>
+        </div>
+        <div class="voxel-box px-4 py-2 font-mono-voxel text-xs sm:text-sm">
+          PROGRESO: <strong id="checklistCounter" class="text-lime-400">0 / 6</strong> COMPLETADOS
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Checklist interactivo de supervivencia -->
+        <div class="lg:col-span-7 voxel-box p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-bold text-white">Checklist Esencial de Supervivencia</h3>
+            <button id="resetTipsBtn" type="button" class="voxel-btn px-3 py-1.5 text-xs font-mono-voxel text-gray-300 cursor-pointer">
+              Reiniciar lista
+            </button>
+          </div>
+
+          <ul id="survivalChecklist" class="space-y-2.5">
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-1" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-1" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">01 · PRIMEROS MINUTOS</span>
+                Recolectar madera, convertirla en tablones y fabricar una Mesa de Crafteo y un Pico de Madera.
+              </label>
+            </li>
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-2" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-2" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">02 · MEJORA DE HERRAMIENTAS</span>
+                Picar adoquín para construir un Pico de Piedra y un Horno básico.
+              </label>
+            </li>
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-3" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-3" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">03 · ILUMINACIÓN</span>
+                Conseguir carbón (o fundir troncos con madera) y craftear Antorchas para evitar apariciones hostiles.
+              </label>
+            </li>
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-4" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-4" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">04 · REFUGIO Y CAMA</span>
+                Levantar un refugio cerrado con puerta y preparar una cama para saltar la noche de forma segura.
+              </label>
+            </li>
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-5" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-5" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">05 · ALIMENTACIÓN SOSTENIBLE</span>
+                Iniciar un pequeño huerto de cultivos o crianza de animales para mantener la barra de hambre llena.
+              </label>
+            </li>
+            <li class="voxel-inset p-3 flex items-start gap-3">
+              <input id="tip-6" type="checkbox" class="tip-check mt-1 w-4 h-4 accent-[#4fa83d] cursor-pointer" />
+              <label for="tip-6" class="tip-label flex-1 text-sm text-gray-200 cursor-pointer">
+                <span class="font-mono-voxel text-xs text-lime-400 block">06 · MINERÍA Y REDSTONE</span>
+                Excavar escaleras controladas hacia capas profundas, fundir hierro y recolectar Redstone.
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Reglas rápidas de construcción y exploración -->
+        <div class="lg:col-span-5 voxel-box p-5 sm:p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <h3 class="text-lg font-bold text-white">Reglas Rápidas de Campo</h3>
+
+            <div class="voxel-inset p-3.5 space-y-1">
+              <div class="font-mono-voxel text-xs text-amber-300 font-bold">NO EXCAVES HACIA ABAJO DE TUS PIES</div>
+              <p class="text-xs sm:text-sm text-gray-300">
+                Siempre excavá en escalera o alterná dos columnas para ver si hay lava o vacíos antes de pisar.
+              </p>
+            </div>
+
+            <div class="voxel-inset p-3.5 space-y-1">
+              <div class="font-mono-voxel text-xs text-emerald-300 font-bold">MARCÁ EL CAMINO DE VUELTA</div>
+              <p class="text-xs sm:text-sm text-gray-300">
+                En cuevas amplias, colocá las antorchas siempre del mismo lado (por ejemplo, a la derecha al avanzar) para orientarte al volver.
+              </p>
+            </div>
+
+            <div class="voxel-inset p-3.5 space-y-1">
+              <div class="font-mono-voxel text-xs text-rose-300 font-bold">LLEVÁ UN CUBO CON AGUA</div>
+              <p class="text-xs sm:text-sm text-gray-300">
+                En el Overworld, el agua frena caídas, apaga llamas y convierte lava en obsidiana o roca al contacto.
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 font-mono-voxel text-xs text-gray-400">
+            Tip: tu progreso en el checklist se guarda automáticamente en este navegador.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0b0d0f] border-t-2 border-[#252930] py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-voxel text-gray-400">
+      <div>
+        <span class="text-white font-bold">VOXELCRAFT</span> · Guía de Supervivencia en Español
+      </div>
+      <div>
+        Estética de bloques voxel · Gráficos generados por Canvas
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Dibuja un ícono o bloque voxel en un canvas dado.
+     * Todo el arte visual es procedural en Canvas sin depender de URLs externas.
+     */
+    function drawVoxelSprite(canvas, kind) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Función auxiliar para dibujar un bloque isométrico simple
+      const drawCube = (topColor, leftColor, rightColor) => {
+        const cx = w / 2;
+        const cy = h / 2;
+        const s = Math.min(w, h) * 0.34;
+
+        // Cara superior
+        ctx.fillStyle = topColor;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - s * 1.15);
+        ctx.lineTo(cx + s * 1.15, cy - s * 0.45);
+        ctx.lineTo(cx, cy + s * 0.25);
+        ctx.lineTo(cx - s * 1.15, cy - s * 0.45);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cara izquierda
+        ctx.fillStyle = leftColor;
+        ctx.beginPath();
+        ctx.moveTo(cx - s * 1.15, cy - s * 0.45);
+        ctx.lineTo(cx, cy + s * 0.25);
+        ctx.lineTo(cx, cy + s * 1.35);
+        ctx.lineTo(cx - s * 1.15, cy + s * 0.65);
+        ctx.closePath();
+        ctx.fill();
+
+        // Cara derecha
+        ctx.fillStyle = rightColor;
+        ctx.beginPath();
+        ctx.moveTo(cx + s * 1.15, cy - s * 0.45);
+        ctx.lineTo(cx, cy + s * 0.25);
+        ctx.lineTo(cx, cy + s * 1.35);
+        ctx.lineTo(cx + s * 1.15, cy + s * 0.65);
+        ctx.closePath();
+        ctx.fill();
+
+        // Contorno sutil
+        ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(0, 0, 0, 0);
+      };
+
+      switch (kind) {
+        case 'grass':
+          drawCube('#62c44d', '#7c5133', '#5c3b24');
+          break;
+        case 'log':
+          drawCube('#b5895a', '#6e472b', '#4d311d');
+          break;
+        case 'planks':
+          drawCube('#c9975b', '#a87943', '#8a6030');
+          break;
+        case 'stick': {
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate(-Math.PI / 4);
+          ctx.fillStyle = '#9e6b3b';
+          ctx.fillRect(-w * 0.08, -h * 0.36, w * 0.16, h * 0.72);
+          ctx.strokeStyle = '#3b2410';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-w * 0.08, -h * 0.36, w * 0.16, h * 0.72);
+          ctx.restore();
+          break;
+        }
+        case 'coal':
+          drawCube('#3b3e45', '#25272c', '#181a1e');
+          break;
+        case 'cobble':
+          drawCube('#8b9099', '#6c717a', '#53575e');
+          break;
+        case 'torch': {
+          // Mango
+          ctx.fillStyle = '#9e6b3b';
+          ctx.fillRect(w * 0.42, h * 0.34, w * 0.16, h * 0.52);
+          // Llama
+          ctx.fillStyle = '#ff5500';
+          ctx.fillRect(w * 0.38, h * 0.16, w * 0.24, h * 0.22);
+          ctx.fillStyle = '#ffd000';
+          ctx.fillRect(w * 0.43, h * 0.2, w * 0.14, h * 0.14);
+          break;
+        }
+        case 'pickaxe': {
+          // Mango
+          ctx.save();
+          ctx.translate(w * 0.52, h * 0.52);
+          ctx.rotate(Math.PI / 4);
+          ctx.fillStyle = '#9e6b3b';
+          ctx.fillRect(-w * 0.06, -h * 0.12, w * 0.12, h * 0.52);
+          ctx.restore();
+          // Cabeza de piedra
+          ctx.fillStyle = '#8b9099';
+          ctx.fillRect(w * 0.2, h * 0.18, w * 0.6, h * 0.14);
+          ctx.fillRect(w * 0.16, h * 0.26, w * 0.14, h * 0.18);
+          ctx.fillRect(w * 0.7, h * 0.26, w * 0.14, h * 0.18);
+          break;
+        }
+        case 'table':
+          drawCube('#b88348', '#8f6232', '#6e4922');
+          // Cuadrícula dibujada encima
+          ctx.strokeStyle = '#3b2510';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(w * 0.34, h * 0.24, w * 0.32, h * 0.22);
+          break;
+        case 'dust': {
+          ctx.fillStyle = '#ff2a2a';
+          const dots = [
+            [0.3, 0.3], [0.5, 0.25], [0.7, 0.35],
+            [0.35, 0.55], [0.55, 0.5], [0.68, 0.65],
+            [0.45, 0.72]
+          ];
+          dots.forEach(([dx, dy]) => {
+            ctx.fillRect(w * dx - 3, h * dy - 3, 6, 6);
+          });
+          break;
+        }
+        case 'repeater': {
+          ctx.fillStyle = '#858a94';
+          ctx.fillRect(w * 0.16, h * 0.22, w * 0.68, h * 0.56);
+          ctx.fillStyle = '#ff2a2a';
+          ctx.fillRect(w * 0.3, h * 0.34, w * 0.1, h * 0.1);
+          ctx.fillRect(w * 0.3, h * 0.56, w * 0.1, h * 0.1);
+          ctx.fillRect(w * 0.6, h * 0.45, w * 0.1, h * 0.1);
+          break;
+        }
+        case 'piston': {
+          ctx.fillStyle = '#7d828a';
+          ctx.fillRect(w * 0.16, h * 0.36, w * 0.68, h * 0.44);
+          ctx.fillStyle = '#b5895a';
+          ctx.fillRect(w * 0.12, h * 0.18, w * 0.76, h * 0.2);
+          break;
+        }
+        default:
+          drawCube('#7d828a', '#5b5f66', '#42454a');
+      }
+    }
+
+    /**
+     * Dibuja una escena voxel de bioma en el canvas principal de Biomas.
+     */
+    function renderBiomeScene(biomeKey) {
+      const canvas = document.getElementById('biomeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const tile = 26;
+
+      if (biomeKey === 'overworld') {
+        // Cielo azul y nubes pixeladas
+        ctx.fillStyle = '#4a8fe7';
+        ctx.fillRect(0, 0, w, h * 0.62);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.fillRect(45, 28, 86, 18);
+        ctx.fillRect(240, 44, 110, 18);
+
+        // Sol cuadrado
+        ctx.fillStyle = '#ffe866';
+        ctx.fillRect(w - 72, 24, 34, 34);
+
+        // Colinas y suelo de césped + tierra
+        for (let x = 0; x < w; x += tile) {
+          const surfaceY = x >= 156 && x <= 234 ? h * 0.54 : h * 0.62;
+          ctx.fillStyle = '#53b83e';
+          ctx.fillRect(x, surfaceY, tile, tile * 0.45);
+          ctx.fillStyle = '#7c5133';
+          ctx.fillRect(x, surfaceY + tile * 0.45, tile, h - surfaceY);
+        }
+
+        // Árbol voxel a la izquierda
+        ctx.fillStyle = '#6e472b';
+        ctx.fillRect(78, h * 0.62 - 68, 20, 68);
+        ctx.fillStyle = '#2f7a24';
+        ctx.fillRect(46, h * 0.62 - 112, 84, 48);
+        ctx.fillStyle = '#439c34';
+        ctx.fillRect(60, h * 0.62 - 128, 56, 22);
+      } else if (biomeKey === 'cavernas') {
+        // Caverna profunda con piedra, vetas de redstone y luz tenue
+        ctx.fillStyle = '#12141a';
+        ctx.fillRect(0, 0, w, h);
+
+        for (let y = 0; y < h; y += tile) {
+          for (let x = 0; x < w; x += tile) {
+            const shade = ((x + y) / tile) % 2 === 0 ? '#2b2f38' : '#23262e';
+            ctx.fillStyle = shade;
+            ctx.fillRect(x, y, tile - 1, tile - 1);
+          }
+        }
+
+        // Vetas brillantes de Redstone
+        ctx.fillStyle = '#ff2424';
+        const veins = [
+          [52, 78], [78, 78], [78, 104],
+          [234, 130], [260, 130], [260, 156],
+          [338, 52], [364, 52]
+        ];
+        veins.forEach(([vx, vy]) => {
+          ctx.fillRect(vx + 5, vy + 5, 7, 7);
+          ctx.fillRect(vx + 14, vy + 12, 6, 6);
+        });
+
+        // Línea de polvo de redstone en el suelo
+        const floorY = h - tile * 2;
+        ctx.fillStyle = '#3a3f4a';
+        ctx.fillRect(0, floorY, w, tile * 2);
+        for (let x = 26; x < w - 26; x += 26) {
+          ctx.fillStyle = '#ff2e2e';
+          ctx.fillRect(x + 8, floorY - 5, 10, 5);
+        }
+      } else if (biomeKey === 'nether') {
+        // Cielo carmesí oscuro, netherrack y río de lava
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, '#290707');
+        grad.addColorStop(1, '#541010');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Terreno de netherrack
+        for (let x = 0; x < w; x += tile) {
+          if (x >= 182 && x <= 312) continue; // Lago de lava
+          const topY = h * 0.58;
+          ctx.fillStyle = '#7a1c1c';
+          ctx.fillRect(x, topY, tile, h - topY);
+          ctx.fillStyle = '#9c2727';
+          ctx.fillRect(x + 4, topY + 6, 10, 8);
+        }
+
+        // Lago de lava brillante
+        const lavaY = h * 0.68;
+        ctx.fillStyle = '#ff5900';
+        ctx.fillRect(182, lavaY, 130, h - lavaY);
+        ctx.fillStyle = '#ffae00';
+        ctx.fillRect(194, lavaY + 6, 28, 8);
+        ctx.fillRect(256, lavaY + 14, 34, 8);
+      }
+    }
+
+    // Datos de los 3 biomas requeridos
+    const biomesData = {
+      overworld: {
+        tag: 'DIMENSIÓN PRINCIPAL',
+        danger: 'Riesgo: Moderado de noche',
+        coord: 'Y: +64',
+        title: 'Overworld — Bosques y Praderas',
+        desc: 'El entorno ideal para comenzar tu partida. Combina árboles de madera abundante, pastizales fértiles, animales pacíficos para obtener alimento y afloramientos rocosos donde extraer carbón y piedra inicial.',
+        resources: 'Troncos, Lana, Carbón, Hierro',
+        threats: 'Criaturas nocturnas, Barrancos',
+        tip: 'Refugio e iluminación antes del anochecer'
+      },
+      cavernas: {
+        tag: 'SUBSUELO TÉCNICO',
+        danger: 'Riesgo: Alto en zonas oscuras',
+        coord: 'Y: -16',
+        title: 'Cavernas y Redstone — Profundidades',
+        desc: 'Redes subterráneas repletas de minerales, cuevas amplias y vetas de Redstone. Es el espacio clave para conseguir recursos avanzados, montar sistemas automáticos y recolectar energía para mecanismos.',
+        resources: 'Redstone, Hierro, Cobre, Diamante',
+        threats: 'Criaturas en oscuridad, Caídas',
+        tip: 'Iluminá pasillos y llevá antorchas de sobra'
+      },
+      nether: {
+        tag: 'DIMENSIÓN HOSTIL',
+        danger: 'Riesgo: Extremo · Lava y fuego',
+        coord: 'Y: +32',
+        title: 'Nether — Tierras Carmesí y Lava',
+        desc: 'Una dimensión volcánica y agresiva con mares de lava, terrenos irregulares y criaturas peligrosas. Ideal para obtener materiales especializados y acelerar rutas de desplazamiento de largo alcance.',
+        resources: 'Cuarzo, Piedra luminosa, Oro',
+        threats: 'Lagos de lava, Criaturas hostiles',
+        tip: 'Evitá excavar bajo tus pies y llevá pociones/bloques'
+      }
+    };
+
+    // Recetas de crafteo 3x3 requeridas: Madera, Antorchas, Pico de Piedra, Mesa de Crafteo
+    const recipesData = {
+      planks: {
+        name: 'Tablones de Madera',
+        qty: '4',
+        sprite: 'planks',
+        badge: 'CONVERSIÓN BÁSICA',
+        summary: 'Colocá 1 Tronco en la grilla para obtener 4 Tablones de madera.',
+        grid: [
+          null, null, null,
+          null, { kind: 'log', label: 'Tronco de Madera' }, null,
+          null, null, null
+        ]
+      },
+      torch: {
+        name: 'Antorchas',
+        qty: '4',
+        sprite: 'torch',
+        badge: 'ILUMINACIÓN',
+        summary: 'Colocá 1 Carbón (arriba) y 1 Palo (abajo) para crear 4 Antorchas.',
+        grid: [
+          null, { kind: 'coal', label: 'Carbón' }, null,
+          null, { kind: 'stick', label: 'Palo' }, null,
+          null, null, null
+        ]
+      },
+      pickaxe: {
+        name: 'Pico de Piedra',
+        qty: '1',
+        sprite: 'pickaxe',
+        badge: 'HERRAMIENTA',
+        summary: 'Colocá 3 Adoquines en la fila superior y 2 Palos en el centro vertical.',
+        grid: [
+          { kind: 'cobble', label: 'Adoquín' }, { kind: 'cobble', label: 'Adoquín' }, { kind: 'cobble', label: 'Adoquín' },
+          null, { kind: 'stick', label: 'Palo' }, null,
+          null, { kind: 'stick', label: 'Palo' }, null
+        ]
+      },
+      table: {
+        name: 'Mesa de Crafteo',
+        qty: '1',
+        sprite: 'table',
+        badge: 'ESTACIÓN 3×3',
+        summary: 'Rellená un cuadrado de 2×2 con 4 Tablones para desbloquear la grilla de 3×3.',
+        grid: [
+          { kind: 'planks', label: 'Tablón' }, { kind: 'planks', label: 'Tablón' }, null,
+          { kind: 'planks', label: 'Tablón' }, { kind: 'planks', label: 'Tablón' }, null,
+          null, null, null
+        ]
+      }
+    };
+
+    let currentRecipeKey = 'planks';
+
+    function renderCraftingRecipe(recipeKey) {
+      currentRecipeKey = recipeKey;
+      const recipe = recipesData[recipeKey];
+      if (!recipe) return;
+
+      const gridEl = document.getElementById('craftingGrid');
+      const resultCanvas = document.getElementById('resultCanvas');
+      const resultQty = document.getElementById('resultQty');
+      const resultName = document.getElementById('resultName');
+      const recipeSummary = document.getElementById('recipeSummary');
+      const recipeBadge = document.getElementById('recipeBadge');
+      const slotInspector = document.getElementById('slotInspector');
+
+      resultQty.textContent = recipe.qty;
+      resultName.textContent = recipe.name;
+      recipeSummary.textContent = recipe.summary;
+      recipeBadge.textContent = recipe.badge;
+      drawVoxelSprite(resultCanvas, recipe.sprite);
+
+      gridEl.innerHTML = '';
+      recipe.grid.forEach((cell, idx) => {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'craft-slot cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400';
+        const row = Math.floor(idx / 3) + 1;
+        const col = (idx % 3) + 1;
+        slot.setAttribute('aria-label', `Fila ${row}, Columna ${col}: ${cell ? cell.label : 'Vacío'}`);
+
+        if (cell) {
+          const c = document.createElement('canvas');
+          c.width = 40;
+          c.height = 40;
+          c.className = 'pixelated w-8 h-8 sm:w-10 sm:h-10';
+          drawVoxelSprite(c, cell.kind);
+          slot.appendChild(c);
+        }
+
+        slot.addEventListener('click', () => {
+          document.querySelectorAll('.craft-slot').forEach((s) => s.classList.remove('ring-2', 'ring-amber-400'));
+          slot.classList.add('ring-2', 'ring-amber-400');
+          slotInspector.textContent = cell
+            ? `Fila ${row}, Columna ${col} → ${cell.label}`
+            : `Fila ${row}, Columna ${col} → Espacio vacío`;
+        });
+
+        gridEl.appendChild(slot);
+      });
+
+      slotInspector.textContent = 'Casilla seleccionada: hacé clic en un bloque de la grilla para ver su detalle.';
+    }
+
+    // Inicializar sprites fijos
+    drawVoxelSprite(document.getElementById('topIconCanvas'), 'grass');
+    drawVoxelSprite(document.getElementById('heroBlockCanvas'), 'grass');
+    document.querySelectorAll('.redstone-mini').forEach((c) => {
+      drawVoxelSprite(c, c.getAttribute('data-kind'));
+    });
+
+    // Eventos del Selector de Biomas
+    document.querySelectorAll('.biome-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-biome');
+        const info = biomesData[key];
+        if (!info) return;
+
+        document.querySelectorAll('.biome-btn').forEach((b) => b.classList.remove('voxel-btn-active'));
+        btn.classList.add('voxel-btn-active');
+
+        document.getElementById('biomeTag').textContent = info.tag;
+        document.getElementById('biomeDanger').textContent = info.danger;
+        document.getElementById('biomeCoord').textContent = info.coord;
+        document.getElementById('biomeTitle').textContent = info.title;
+        document.getElementById('biomeDesc').textContent = info.desc;
+        document.getElementById('biomeResources').textContent = info.resources;
+        document.getElementById('biomeThreats').textContent = info.threats;
+        document.getElementById('biomeTip').textContent = info.tip;
+
+        renderBiomeScene(key);
+      });
+    });
+
+    // Eventos del Selector de Recetas
+    document.querySelectorAll('.recipe-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-recipe');
+        document.querySelectorAll('.recipe-btn').forEach((b) => b.classList.remove('voxel-btn-active'));
+        btn.classList.add('voxel-btn-active');
+        renderCraftingRecipe(key);
+      });
+    });
+
+    // Checklist de supervivencia con persistencia en localStorage
+    const STORAGE_KEY = 'voxelcraft_tips_v1';
+    const checkboxes = Array.from(document.querySelectorAll('.tip-check'));
+    const counterEl = document.getElementById('checklistCounter');
+    const resetTipsBtn = document.getElementById('resetTipsBtn');
+
+    function updateChecklistCounter() {
+      const done = checkboxes.filter((cb) => cb.checked).length;
+      counterEl.textContent = `${done} / ${checkboxes.length}`;
+    }
+
+    function saveChecklistState() {
+      const state = checkboxes.map((cb) => cb.checked);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Ignorar errores de almacenamiento restringido
+      }
+    }
+
+    function loadChecklistState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          checkboxes.forEach((cb, i) => {
+            if (typeof parsed[i] === 'boolean') cb.checked = parsed[i];
+          });
+        }
+      } catch (err) {
+        // Ignorar errores de parseo
+      }
+    }
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        updateChecklistCounter();
+        saveChecklistState();
+      });
+    });
+
+    resetTipsBtn.addEventListener('click', () => {
+      checkboxes.forEach((cb) => { cb.checked = false; });
+      updateChecklistCounter();
+      saveChecklistState();
+    });
+
+    // Renderizado inicial
+    renderBiomeScene('overworld');
+    renderCraftingRecipe('planks');
+    loadChecklistState();
+    updateChecklistCounter();
+  </script>
+</body>
+</html>
