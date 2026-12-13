@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LABORATORIO IA · #_LIVE — BLOG ARNALDO</title>
+  <meta name="description" content="Laboratorio interactivo bio-digital: inspeccioná IDs de tokens, Multi-Head Attention, logits crudos, Softmax, Top-P, Entropía de Shannon, KV Cache y telemetría TTFT/TPS en tiempo real." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: JetBrains Mono, Fira Code & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+          },
+          colors: {
+            void: '#070b0a',
+            surface: '#0b1210',
+            panel: '#0f1916',
+            borderline: '#1a2e28',
+            bio: '#00ff9d',
+            cyanbio: '#00d2ff',
+            amberbio: '#ffb703',
+            dangerbio: '#ff4d6d',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estética base bio-digital / terminal oscura */
+    body {
+      background-color: #070b0a;
+      color: #dcebe5;
+      background-image: 
+        radial-gradient(circle at 12% 10%, rgba(0, 255, 157, 0.05) 0%, transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(0, 210, 255, 0.05) 0%, transparent 45%),
+        linear-gradient(rgba(26, 46, 40, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(26, 46, 40, 0.24) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar estilo terminal */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1a2e28;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00ff9d;
+    }
+
+    /* Sliders personalizados */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #00d2ff 0%, #00ff9d 55%, #ffb703 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 17px;
+      width: 17px;
+      border-radius: 50%;
+      background: #070b0a;
+      border: 2px solid #00ff9d;
+      box-shadow: 0 0 10px rgba(0, 255, 157, 0.65);
+      margin-top: -5.5px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.16);
+    }
+
+    /* Cursor parpadeante de salida */
+    .cursor-blink::after {
+      content: '▋';
+      color: #00ff9d;
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Resplandor activo en etapa del pipeline */
+    .stage-active {
+      border-color: #00ff9d !important;
+      box-shadow: 0 0 24px rgba(0, 255, 157, 0.14), inset 0 0 14px rgba(0, 255, 157, 0.05);
+    }
+    .stage-done {
+      border-color: rgba(0, 210, 255, 0.45) !important;
+    }
+
+    /* Tooltip técnico accesible */
+    .tech-tip {
+      position: relative;
+      border-bottom: 1px dashed rgba(0, 210, 255, 0.6);
+      cursor: help;
+    }
+    .tech-tip:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #070b0a;
+      border: 1px solid #00d2ff;
+      color: #dcebe5;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 400;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-bio/20 selection:text-bio">
+
+  <!-- Barra superior de estado del sistema -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-void/90 border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Línea de telemetría superior -->
+      <div class="py-2 border-b border-borderline/60 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono text-slate-400">
+        <div class="flex items-center gap-2 truncate">
+          <span class="text-bio font-semibold">SYS://SOYUNVIRUS.COM.AR/LABORATORIO</span>
+          <span class="hidden sm:inline text-slate-600">|</span>
+          <span class="inline-flex items-center gap-1.5 text-emerald-400">
+            <span class="w-2 h-2 rounded-full bg-bio animate-pulse"></span>
+            TELEMETRÍA EN VIVO
+          </span>
+        </div>
+        <div class="flex items-center gap-3 text-slate-400">
+          <span class="px-2 py-0.5 rounded bg-panel border border-borderline text-[10px] text-cyanbio">BIO-ARCHIVE v2.6</span>
+          <span>NODO: <strong class="text-slate-200">N4N01944</strong></span>
+        </div>
+      </div>
+
+      <!-- Navegación principal -->
+      <nav class="py-3.5 flex flex-wrap items-center justify-between gap-4" aria-label="Navegación principal">
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-panel border border-bio/40 flex items-center justify-center font-mono font-bold text-bio text-sm shadow-[0_0_15px_rgba(0,255,157,0.15)] group-hover:border-bio transition">
+            &gt;_
+          </div>
+          <div>
+            <div class="font-mono font-bold tracking-wider text-sm sm:text-base text-white flex items-center gap-2">
+              BLOG ARNALDO
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-bio/10 text-bio border border-bio/30">#_LIVE</span>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400">ARCHIVO BIO-DIGITAL &amp; LABORATORIO IA</p>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-1 sm:gap-2 font-mono text-xs sm:text-sm">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-panel transition">
+            Inicio
+          </a>
+          <a href="galeria.html" aria-current="page" class="px-3 py-2 rounded-lg bg-bio/10 text-bio border border-bio/40 font-semibold shadow-[0_0_12px_rgba(0,255,157,0.12)]">
+            Laboratorio
+          </a>
+          <a href="contacto.html" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-panel transition">
+            Contacto
+          </a>
+          <a href="privacidad.html" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-panel transition">
+            Privacidad
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Encabezado de sección -->
+    <section class="bg-surface/95 border border-borderline rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-72 h-72 bg-bio/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-md bg-panel border border-borderline font-mono text-xs text-cyanbio">
+            <span>DISECCIÓN DE INFERENCIA</span>
+            <span class="text-slate-600">//</span>
+            <span>VOCABULARIO 50,257 · D_MODEL 4096 · 32 CAPAS</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            Laboratorio Visual de Inteligencia Artificial
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Inspeccioná la mecánica matemática detrás de un turno de chat: desde la conversión del texto a <span class="tech-tip text-bio" data-tip="Enteros únicos que identifican cada fragmento de texto dentro del diccionario interno del modelo.">IDs de vocabulario</span> y la ponderación entre <span class="tech-tip text-cyanbio" data-tip="Mecanismo que permite al modelo mirar distintas relaciones (sintaxis, significado o cercanía) en paralelo.">cabezas de atención</span>, hasta el cálculo en vivo de <span class="tech-tip text-amberbio" data-tip="Puntuaciones matemáticas sin normalizar que salen de la última capa neuronal antes de convertirse en porcentajes.">logits crudos</span>, Softmax, Top-P, Entropía de Shannon y uso de KV Cache.
+          </p>
+        </div>
+
+        <!-- Indicadores rápidos del entorno -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0 font-mono text-xs">
+          <div class="bg-panel border border-borderline rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-4">
+            <span class="text-slate-400">CONTEXTO MAX:</span>
+            <span class="text-bio font-semibold">8,192 TOKENS</span>
+          </div>
+          <div class="bg-panel border border-borderline rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-4">
+            <span class="text-slate-400">PRECISIÓN KV:</span>
+            <span class="text-cyanbio font-semibold">FP16 (2 BYTES)</span>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-panel border border-borderline rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-4">
+            <span class="text-slate-400">ESTADO NODO:</span>
+            <span id="engineStatusBadge" class="text-emerald-400 font-semibold">LISTO // IDLE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de Control: Prompt + Hiperparámetros -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Columna izquierda: Prompt y Presets -->
+      <div class="lg:col-span-7 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="promptInput" class="font-mono text-xs uppercase tracking-wider text-bio flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-bio"></span>
+              01 // ENTRADA DEL USUARIO (PROMPT)
+            </label>
+            <div class="flex items-center gap-3 font-mono text-xs text-slate-400">
+              <span id="byteCountLabel">0 bytes UTF-8</span>
+              <span>·</span>
+              <span id="charCountLabel">0 caracteres</span>
+            </div>
+          </div>
+
+          <!-- 4 Escenarios predefinidos + Modo propio -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Casos de prueba predefinidos">
+            <button type="button" data-preset="enzima" class="preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-bio/15 text-bio border border-bio/50 transition hover:bg-bio/25 cursor-pointer">
+              🧬 Biomedicina: Enzimas
+            </button>
+            <button type="button" data-preset="codigo" class="preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-panel text-slate-300 border border-borderline transition hover:border-cyanbio hover:text-cyanbio cursor-pointer">
+              💻 Programación: JS Reduce
+            </button>
+            <button type="button" data-preset="ambiguo" class="preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-panel text-slate-300 border border-borderline transition hover:border-cyanbio hover:text-cyanbio cursor-pointer">
+              🌀 Ambigua / Creativa
+            </button>
+            <button type="button" data-preset="logica" class="preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-panel text-slate-300 border border-borderline transition hover:border-cyanbio hover:text-cyanbio cursor-pointer">
+              🧩 Razonamiento Lógico
+            </button>
+            <button type="button" data-preset="custom" class="preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-panel text-slate-300 border border-borderline transition hover:border-amberbio hover:text-amberbio cursor-pointer">
+              ✍️ Prompt Propio
+            </button>
+          </div>
+
+          <textarea
+            id="promptInput"
+            rows="3"
+            placeholder="Escribí una pregunta o instrucción para analizar sus IDs de tokens, atención y probabilidades..."
+            class="w-full rounded-xl bg-void border border-borderline focus:border-bio focus:ring-1 focus:ring-bio outline-none p-3.5 font-mono text-sm text-slate-100 placeholder-slate-500 resize-none transition"
+          >Explicá qué es una enzima y por qué acelera reacciones biológicas en una frase clara.</textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-borderline/70">
+          <p id="presetHint" class="text-xs text-slate-400 font-mono">
+            Escenario biomédico: alta densidad conceptual y baja entropía esperada.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              id="stepBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-panel border border-cyanbio/50 text-cyanbio font-mono font-semibold text-xs hover:bg-cyanbio/10 transition cursor-pointer"
+              title="Avanza una etapa del pipeline por cada clic"
+            >
+              ⏭ Paso a paso (<span id="stepCounterLabel">0/4</span>)
+            </button>
+            <button
+              id="runBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl bg-bio text-void font-mono font-bold text-xs tracking-wide uppercase flex items-center justify-center gap-2 hover:bg-emerald-300 active:scale-[0.99] transition shadow-[0_0_20px_rgba(0,255,157,0.25)] cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+              </svg>
+              <span id="runBtnText">Ejecutar Inferencia</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Hiperparámetros de Muestreo -->
+      <div class="lg:col-span-5 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase tracking-wider text-cyanbio flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-cyanbio"></span>
+              02 // HIPERPARÁMETROS DE MUESTREO
+            </span>
+            <span class="font-mono text-[11px] text-slate-400">DECODIFICACIÓN AUTOREGRESIVA</span>
+          </div>
+
+          <!-- Control de Temperatura -->
+          <div class="bg-panel border border-borderline rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="tempSlider" class="font-mono text-xs text-slate-200 tech-tip" data-tip="Escala los logits antes de Softmax. Valores bajos concentran probabilidad; valores altos aumentan la diversidad.">
+                TEMPERATURA (T)
+              </label>
+              <span id="tempValueBadge" class="px-2 py-0.5 rounded bg-void border border-bio/40 font-mono text-xs font-bold text-bio">
+                0.70
+              </span>
+            </div>
+            <input
+              id="tempSlider"
+              type="range"
+              min="0.1"
+              max="1.5"
+              step="0.05"
+              value="0.7"
+              class="w-full"
+            />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span>0.1 Determinista</span>
+              <span>0.7 Equilibrado</span>
+              <span>1.5 Creativo</span>
+            </div>
+          </div>
+
+          <!-- Control de Top-P (Nucleus Sampling) -->
+          <div class="bg-panel border border-borderline rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="topPSlider" class="font-mono text-xs text-slate-200 tech-tip" data-tip="Nucleus Sampling: conserva solo los tokens más probables cuya suma acumulada alcanza el umbral P, descartando la cola improbable.">
+                TOP-P (NUCLEUS SAMPLING)
+              </label>
+              <span id="topPValueBadge" class="px-2 py-0.5 rounded bg-void border border-cyanbio/40 font-mono text-xs font-bold text-cyanbio">
+                0.90
+              </span>
+            </div>
+            <input
+              id="topPSlider"
+              type="range"
+              min="0.1"
+              max="1.0"
+              step="0.05"
+              value="0.9"
+              class="w-full"
+            />
+            <div class="flex justify-between text-[10px] font-mono text-slate-400">
+              <span>0.1 Núcleo estricto</span>
+              <span>0.9 Estándar</span>
+              <span>1.0 Vocabulario completo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de progreso del pipeline -->
+        <div class="pt-2 border-t border-borderline/70 space-y-1.5">
+          <div class="flex justify-between font-mono text-[11px] text-slate-400">
+            <span>ESTADO DEL PIPELINE</span>
+            <span id="pipelineStepText" class="text-bio">4 / 4 ETAPAS SINCRONIZADAS</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-borderline">
+            <div id="pipelineProgressBar" class="h-full bg-gradient-to-r from-cyanbio via-bio to-emerald-300 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fila 1 de Inspección: Tokenización con IDs + Multi-Head Attention -->
+    <section aria-label="Tokenización y Multi-Head Attention" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ETAPA 1: TOKENIZACIÓN CON IDs DE VOCABULARIO (5 cols) -->
+      <article id="cardStage1" class="lg:col-span-5 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-all duration-300">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-bio font-bold">ETAPA 01</span>
+              <h2 class="font-mono font-bold text-sm sm:text-base text-white">Tokenizador &amp; Vocab IDs</h2>
+            </div>
+            <span id="timeStage1" class="font-mono text-xs text-cyanbio bg-panel px-2.5 py-1 rounded-md border border-borderline">14 ms</span>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Cada fragmento recibe un <strong class="text-slate-200">ID entero único</strong> del diccionario BPE y su índice posicional. Hacé <strong class="text-bio">hover o clic</strong> sobre una cápsula para inspeccionar su atención.
+          </p>
+
+          <!-- Contenedor de cápsulas de tokens interactivas -->
+          <div id="tokensContainer" class="min-h-[155px] max-h-[210px] overflow-y-auto p-3 rounded-xl bg-void border border-borderline flex flex-wrap gap-2 content-start font-mono text-xs">
+            <!-- Generado dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Inspector del token seleccionado -->
+        <div class="p-3 rounded-xl bg-panel border border-borderline font-mono text-xs flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">TOKEN ACTIVO:</span>
+            <span id="selectedTokenText" class="px-2 py-0.5 rounded bg-void border border-bio/40 text-bio font-bold">"enzima"</span>
+          </div>
+          <div class="flex items-center gap-3 text-[11px] text-slate-300">
+            <span>ID: <strong id="selectedTokenId" class="text-cyanbio">48912</strong></span>
+            <span>POS: <strong id="selectedTokenPos" class="text-white">3</strong></span>
+            <span>LEN: <strong id="selectedTokenBytes" class="text-amberbio">6 B</strong></span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ETAPA 2: MULTI-HEAD ATTENTION (7 cols) -->
+      <article id="cardStage2" class="lg:col-span-7 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-all duration-300">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-bio font-bold">ETAPA 02</span>
+              <h2 class="font-mono font-bold text-sm sm:text-base text-white">Multi-Head Attention (Capa 24)</h2>
+            </div>
+            <span id="timeStage2" class="font-mono text-xs text-cyanbio bg-panel px-2.5 py-1 rounded-md border border-borderline">58 ms</span>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Alterná entre cabezas de atención para observar cómo cada una pondera distintas relaciones hacia el <strong class="text-bio">token seleccionado</strong> en la Etapa 01.
+          </p>
+
+          <!-- Selector de Cabezas de Atención -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" role="group" aria-label="Selector de cabezas de atención">
+            <button type="button" data-head="syntactic" class="head-btn p-2.5 rounded-xl border border-bio bg-bio/10 text-left transition cursor-pointer">
+              <div class="font-mono text-xs font-bold text-bio">Head 01: Sintáctica</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Sujeto-verbo y estructura</div>
+            </button>
+            <button type="button" data-head="semantic" class="head-btn p-2.5 rounded-xl border border-borderline bg-panel text-left hover:border-cyanbio transition cursor-pointer">
+              <div class="font-mono text-xs font-bold text-slate-200">Head 02: Semántica</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Conceptos clave y dominio</div>
+            </button>
+            <button type="button" data-head="positional" class="head-btn p-2.5 rounded-xl border border-borderline bg-panel text-left hover:border-cyanbio transition cursor-pointer">
+              <div class="font-mono text-xs font-bold text-slate-200">Head 03: Posicional</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Contexto cercano y orden</div>
+            </button>
+          </div>
+
+          <!-- Visualización de pesos de atención hacia el token activo -->
+          <div class="p-3.5 rounded-xl bg-void border border-borderline space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+              <span>PESOS DE ATENCIÓN HACIA <strong id="attnTargetLabel" class="text-bio">"enzima"</strong></span>
+              <span class="text-cyanbio">α_ij = softmax(Q·Kᵀ / √d_k)</span>
+            </div>
+            <div id="attentionMatrixContainer" class="space-y-2 max-h-[155px] overflow-y-auto pr-1">
+              <!-- Barras de conexión dinámicas -->
+            </div>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-panel border border-borderline font-mono text-[11px] text-slate-300 flex items-center justify-between gap-2">
+          <span id="headDescriptionText">Head 01 rastrea dependencias gramaticales entre núcleos nominales y acciones.</span>
+          <span class="text-bio shrink-0">d_k = 128</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Fila 2 de Inspección: Panel Matemático (Logits + Softmax + Top-P + Entropía) & Monitor KV Cache -->
+    <section aria-label="Matemática de predicción y memoria KV Cache" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- ETAPA 3: PANEL MATEMÁTICO DE PREDICCIÓN (7 cols) -->
+      <article id="cardStage3" class="lg:col-span-7 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4 transition-all duration-300">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-bio font-bold">ETAPA 03</span>
+              <h2 class="font-mono font-bold text-sm sm:text-base text-white">Logits Crudos, Softmax &amp; Entropía</h2>
+            </div>
+            <span id="decodingStepBadge" class="font-mono text-xs text-amberbio bg-panel px-2.5 py-1 rounded-md border border-borderline">
+              PASO DECODIFICACIÓN #1
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            La red produce <strong class="text-slate-200">logits crudos (z_i)</strong> para cada candidato. Al mover <strong class="text-bio">Temperatura</strong> o <strong class="text-cyanbio">Top-P</strong>, observá cómo cambian las probabilidades y qué tokens quedan filtrados.
+          </p>
+
+          <!-- Tabla técnica comparativa de candidatos -->
+          <div class="overflow-x-auto rounded-xl border border-borderline bg-void">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-borderline bg-panel/80 text-[11px] text-slate-400">
+                  <th class="py-2 px-3">TOKEN</th>
+                  <th class="py-2 px-2">VOCAB ID</th>
+                  <th class="py-2 px-2">LOGIT (z_i)</th>
+                  <th class="py-2 px-3 w-40">SOFTMAX P(i)</th>
+                  <th class="py-2 px-3 text-right">ESTADO TOP-P</th>
+                </tr>
+              </thead>
+              <tbody id="candidatesTableBody" class="divide-y divide-borderline/60">
+                <!-- Filas dinámicas -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Medidor de Entropía de Shannon -->
+        <div class="p-3.5 rounded-xl bg-panel border border-borderline space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+            <span class="text-slate-300 tech-tip" data-tip="Mide la incertidumbre de la distribución: 0 bits significa certeza absoluta en un token; valores altos indican múltiples opciones competitivas.">
+              ENTROPÍA DE SHANNON: <code class="text-cyanbio">H = -Σ P_i · log₂(P_i)</code>
+            </span>
+            <div class="flex items-center gap-2">
+              <span id="entropyBitsVal" class="text-sm font-bold text-bio">1.42 bits</span>
+              <span id="entropyStateBadge" class="px-2 py-0.5 rounded bg-void border border-bio/40 text-[11px] text-bio">
+                Equilibrado
+              </span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-void overflow-hidden border border-borderline">
+            <div id="entropyBar" class="h-full bg-gradient-to-r from-cyanbio via-bio to-amberbio transition-all duration-300" style="width: 55%;"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MONITOR DE MEMORIA Y KV CACHE (5 cols) -->
+      <article id="cardMemory" class="lg:col-span-5 bg-surface border border-borderline rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-cyanbio font-bold">MEMORIA</span>
+              <h2 class="font-mono font-bold text-sm sm:text-base text-white">Ventana &amp; KV Cache</h2>
+            </div>
+            <span id="totalContextPctBadge" class="font-mono text-xs text-bio bg-panel px-2.5 py-1 rounded-md border border-borderline">
+              1.68% USADO
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Para no recalcular todo el historial en cada palabra nueva, el modelo almacena los tensores <strong class="text-slate-200">Key (K) y Value (V)</strong> en VRAM dentro del límite de 8,192 tokens.
+          </p>
+
+          <!-- Barra segmentada de uso de contexto -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between font-mono text-[11px] text-slate-300">
+              <span>Ocupación total: <strong id="totalTokensSummary" class="text-white">138 / 8,192 tok</strong></span>
+              <span>VRAM KV: <strong id="totalKvKbSummary" class="text-cyanbio">70.66 MB</strong></span>
+            </div>
+            <div class="w-full h-3.5 rounded-lg bg-void border border-borderline overflow-hidden flex p-0.5 gap-0.5">
+              <div id="barSystemSeg" class="h-full bg-cyanbio rounded-sm transition-all duration-300" style="width: 18%;" title="System Prompt"></div>
+              <div id="barUserSeg" class="h-full bg-bio rounded-sm transition-all duration-300" style="width: 10%;" title="Prompt Usuario"></div>
+              <div id="barOutputSeg" class="h-full bg-amberbio rounded-sm transition-all duration-300" style="width: 14%;" title="Respuesta Generada"></div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-[10px] font-mono text-slate-400 pt-0.5">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-cyanbio"></span>System</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-bio"></span>Usuario</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-amberbio"></span>Salida</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-slate-700"></span>Libre</span>
+            </div>
+          </div>
+
+          <!-- Tabla desglosada de KV Cache -->
+          <div class="rounded-xl border border-borderline bg-void overflow-hidden">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="border-b border-borderline bg-panel/80 text-[10px] text-slate-400">
+                  <th class="py-2 px-3">SEGMENTO</th>
+                  <th class="py-2 px-2 text-right">TOKENS</th>
+                  <th class="py-2 px-3 text-right">KV CACHE</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-borderline/60 text-[11px]">
+                <tr>
+                  <td class="py-2 px-3 text-cyanbio">System Prompt</td>
+                  <td id="kvSysTokens" class="py-2 px-2 text-right text-slate-200">84</td>
+                  <td id="kvSysMem" class="py-2 px-3 text-right text-slate-300">43.01 MB</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-bio">Prompt Usuario</td>
+                  <td id="kvUserTokens" class="py-2 px-2 text-right text-slate-200">18</td>
+                  <td id="kvUserMem" class="py-2 px-3 text-right text-slate-300">9.22 MB</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 text-amberbio">Respuesta Generada</td>
+                  <td id="kvOutTokens" class="py-2 px-2 text-right text-slate-200">36</td>
+                  <td id="kvOutMem" class="py-2 px-3 text-right text-slate-300">18.43 MB</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-2.5 rounded-xl bg-panel border border-borderline font-mono text-[10px] text-slate-400 leading-relaxed">
+          Fórmula KV/token: <code class="text-slate-200">2 × 32 capas × 32 cabezas × 128 dim × 2 B (FP16) = 512 KB/tok</code>
+        </div>
+      </article>
+    </section>
+
+    <!-- Fila 3: ETAPA 4 — Salida Interactiva Token por Token + Telemetría Prefill/Decode -->
+    <section id="cardStage4" aria-label="Salida generada y telemetría de ejecución" class="bg-surface border border-borderline rounded-2xl p-5 space-y-5 transition-all duration-300">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-bio font-bold">ETAPA 04</span>
+          <h2 class="font-mono font-bold text-sm sm:text-base text-white">Decodificación Autoregresiva &amp; Telemetría Prefill/Decode</h2>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <span class="px-2.5 py-1 rounded-md bg-panel border border-borderline text-cyanbio">
+            PREFILL + DECODE
+          </span>
+          <button id="copyOutputBtn" type="button" class="px-2.5 py-1 rounded-md bg-panel border border-borderline text-slate-300 hover:border-bio hover:text-bio transition cursor-pointer">
+            [COPIAR RESPUESTA]
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel de respuesta donde cada palabra/token es clicable -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+          <span>SALIDA GENERADA (Hacé clic en cualquier token generado para cargar sus logits y entropía en la Etapa 03)</span>
+          <span id="inspectedOutputLabel" class="text-amberbio">Inspeccionando: Token generado #1</span>
+        </div>
+        <div id="outputTokensBox" class="p-4 rounded-xl bg-void border border-bio/35 min-h-[115px] leading-loose text-sm sm:text-base flex flex-wrap gap-1.5 items-center content-start">
+          <!-- Tokens generados clicables -->
+        </div>
+      </div>
+
+      <!-- Barra de Telemetría Realista (6 métricas clave) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono">
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Time To First Token: tiempo que tarda la fase Prefill en procesar todo tu prompt antes de emitir la primera palabra.">
+            TTFT (PREFILL)
+          </div>
+          <div id="metricTtft" class="text-sm sm:text-base font-bold text-cyanbio mt-1">72 ms</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Primer token</div>
+        </div>
+
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Tokens Per Second: velocidad de generación durante la fase autoregresiva Decode.">
+            TPS (DECODE)
+          </div>
+          <div id="metricTps" class="text-sm sm:text-base font-bold text-bio mt-1">74.2 tok/s</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Flujo continuo</div>
+        </div>
+
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400">LATENCIA TOTAL</div>
+          <div id="metricLatency" class="text-sm sm:text-base font-bold text-white mt-1">557 ms</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Prefill + Decode</div>
+        </div>
+
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Operaciones de punto flotante estimadas (2 × Parámetros activos × Tokens procesados).">
+            CÓMPUTO (FLOPs)
+          </div>
+          <div id="metricFlops" class="text-sm sm:text-base font-bold text-amberbio mt-1">1.93 TFLOPs</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">~14 GFLOPs/tok</div>
+        </div>
+
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400">MUESTREO</div>
+          <div id="metricSampling" class="text-sm sm:text-base font-bold text-slate-200 mt-1">T=0.70 P=0.90</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">Nucleus activo</div>
+        </div>
+
+        <div class="bg-panel rounded-xl p-3 border border-borderline">
+          <div class="text-[10px] text-slate-400">ESTADO NODO</div>
+          <div id="metricNodeState" class="text-sm sm:text-base font-bold text-emerald-400 mt-1">NOMINAL · 48°C</div>
+          <div class="text-[10px] text-slate-500 mt-0.5">N4N01944</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nota pedagógica inferior -->
+    <section class="bg-panel/70 border border-borderline rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-slate-400">
+      <div class="flex items-start gap-3">
+        <span class="px-2 py-1 rounded bg-void border border-bio/40 text-bio font-bold shrink-0">GUÍA LAB</span>
+        <p class="leading-relaxed">
+          Probá hacer clic en cualquier palabra de la <span class="text-slate-200">Salida Generada</span> para ver exactamente qué otros candidatos compitieron contra ella, sus logits crudos y la entropía en ese instante exacto.
+        </p>
+      </div>
+      <div id="toastFeedback" class="hidden px-3 py-1.5 rounded-lg bg-bio/15 border border-bio text-bio shrink-0">
+        Respuesta copiada al portapapeles
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer coherente con soyunvirus.com.ar -->
+  <footer class="mt-10 border-t border-borderline bg-void/95">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-bio"></span>
+        <span>BLOG ARNALDO · <a href="index.html" class="text-slate-200 hover:text-bio transition">soyunvirus.com.ar</a> · Creado por <strong class="text-slate-200">N4N01944</strong> · 2026</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px]">
+        <span class="text-slate-500">BIO-ARCHIVE v2.6</span>
+        <a href="privacidad.html" class="hover:text-cyanbio transition">Privacidad</a>
+        <a href="contacto.html" class="hover:text-cyanbio transition">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Motor matemático e interactivo del Laboratorio IA -->
+  <script>
+    // Constantes de arquitectura simulada (estilo modelo 7B-8B FP16)
+    const SYSTEM_PROMPT_TOKENS = 84;
+    const MAX_CONTEXT_TOKENS = 8192;
+    const KV_KB_PER_TOKEN = 512; // 2 (K+V) * 32 capas * 32 cabezas * 128 dim * 2 bytes = 524,288 bytes = 512 KB
+
+    // Banco de escenarios con logits reales simulados y respuestas según temperatura
+    const PRESETS = {
+      enzima: {
+        prompt: "Explicá qué es una enzima y por qué acelera reacciones biológicas en una frase clara.",
+        hint: "Escenario biomédico: alta densidad conceptual y baja entropía esperada.",
+        initialCandidates: [
+          { token: "Una", logit: 4.18 },
+          { token: "Las", logit: 3.35 },
+          { token: "Es", logit: 2.10 },
+          { token: "Básicamente", logit: 0.95 },
+          { token: "En", logit: 0.25 }
+        ],
+        responses: {
+          low: "Una enzima es una proteína catalizadora que acelera reacciones bioquímicas al disminuir la energía de activación necesaria sin consumirse en el proceso.",
+          mid: "Una enzima es una biomolécula proteica que actúa como catalizador biológico, acelerando reacciones celulares esenciales al reducir su energía de activación.",
+          high: "Una enzima es una maquinaria molecular precisa que dispara la velocidad de las reacciones vitales ofreciendo un atajo energético limpio para transformar sustratos."
+        }
+      },
+      codigo: {
+        prompt: "Detectá el error en: const total = precios.map(p => p * 1.21).reduce((a, b) => a + b);",
+        hint: "Escenario de código: análisis sintáctico, tipos y casos borde en JavaScript.",
+        initialCandidates: [
+          { token: "El", logit: 4.05 },
+          { token: "Si", logit: 3.42 },
+          { token: "Falta", logit: 2.75 },
+          { token: "Cuando", logit: 1.20 },
+          { token: "Aunque", logit: 0.40 }
+        ],
+        responses: {
+          low: "El código lanza TypeError si el array precios está vacío porque reduce no tiene valor inicial cero; corregilo usando reduce((a, b) => a + b, 0).",
+          mid: "Si precios llega vacío, reduce arrojará un TypeError al carecer de semilla inicial. Agregá 0 como segundo argumento y validá que cada item sea numérico.",
+          high: "Falta el acumulador inicial 0 en reduce: ante una lista vacía rompe en ejecución y además podrías unificar map y reduce en un único recorrido."
+        }
+      },
+      ambiguo: {
+        prompt: "Decime cómo arreglar el banco antes de que cierre.",
+        hint: "Consulta ambigua: 'banco' activa múltiples hipótesis (finanzas, mobiliario o datos).",
+        initialCandidates: [
+          { token: "Depende", logit: 3.12 },
+          { token: "¿Te", logit: 2.98 },
+          { token: "Si", logit: 2.74 },
+          { token: "Primero", logit: 1.95 },
+          { token: "Para", logit: 1.60 }
+        ],
+        responses: {
+          low: "Depende de a qué banco te refieras: para trámites financieros operá por homebanking antes del corte; para un banco físico indicá qué pieza está rota.",
+          mid: "¿Te referís a gestionar un reclamo en una entidad bancaria antes del horario de cierre, reparar un banco de madera o corregir un banco de datos?",
+          high: "Como banco tiene varios sentidos, aclarame si buscás resolver una transferencia urgente, encolar una pata floja o depurar una tabla de registros."
+        }
+      },
+      logica: {
+        prompt: "Si todas las máquinas A son B, y algunas B son C, ¿podemos asegurar que alguna A es C?",
+        hint: "Razonamiento lógico (silogismo): requiere verificar distribución de conjuntos sin saltar a conclusiones.",
+        initialCandidates: [
+          { token: "No", logit: 4.65 },
+          { token: "Incorrecto", logit: 2.40 },
+          { token: "Falso", logit: 1.85 },
+          { token: "Depende", logit: 0.70 },
+          { token: "Sí", logit: -0.45 }
+        ],
+        responses: {
+          low: "No, no se puede asegurar: el subconjunto de B que pertenece a C podría estar completamente fuera del conjunto A.",
+          mid: "No necesariamente. Que todo A esté dentro de B y parte de B toque C no garantiza intersección entre A y C.",
+          high: "No es válido afirmarlo: imaginá B como un círculo grande que contiene a A por un lado y se cruza con C por el extremo opuesto."
+        }
+      },
+      custom: {
+        prompt: "",
+        hint: "Modo libre: escribí tu propia consulta para inspeccionar tokenización, cabezas de atención y métricas.",
+        initialCandidates: [
+          { token: "Para", logit: 3.40 },
+          { token: "En", logit: 2.95 },
+          { token: "La", logit: 2.50 },
+          { token: "Podemos", logit: 1.80 },
+          { token: "Según", logit: 1.15 }
+        ],
+        responses: {
+          low: "Procesamiento completado: los tokens de tu entrada fueron indexados y ponderados según su relación sintáctica y semántica directa.",
+          mid: "En base a tu consulta personalizada, el modelo distribuyó atención sobre los conceptos centrales para generar una respuesta coherente.",
+          high: "Tu entrada activó diversas rutas asociativas en el espacio latente, combinando los términos principales con variantes léxicas más abiertas."
+        }
+      }
+    };
+
+    // Estado global del laboratorio
+    let currentPresetKey = 'enzima';
+    let currentHead = 'syntactic';
+    let currentTemperature = 0.7;
+    let currentTopP = 0.9;
+    let promptTokensData = [];
+    let selectedPromptTokenIdx = 0;
+    let outputStepsData = [];
+    let inspectedOutputStepIdx = 0;
+    let isRunning = false;
+    let streamInterval = null;
+    let manualStep = 0;
+
+    // Referencias DOM
+    const promptInput = document.getElementById('promptInput');
+    const charCountLabel = document.getElementById('charCountLabel');
+    const byteCountLabel = document.getElementById('byteCountLabel');
+    const presetHint = document.getElementById('presetHint');
+    const tempSlider = document.getElementById('tempSlider');
+    const tempValueBadge = document.getElementById('tempValueBadge');
+    const topPSlider = document.getElementById('topPSlider');
+    const topPValueBadge = document.getElementById('topPValueBadge');
+    const runBtn = document.getElementById('runBtn');
+    const runBtnText = document.getElementById('runBtnText');
+    const stepBtn = document.getElementById('stepBtn');
+    const stepCounterLabel = document.getElementById('stepCounterLabel');
+    const engineStatusBadge = document.getElementById('engineStatusBadge');
+    const pipelineStepText = document.getElementById('pipelineStepText');
+    const pipelineProgressBar = document.getElementById('pipelineProgressBar');
+
+    // Etapa 1 DOM
+    const tokensContainer = document.getElementById('tokensContainer');
+    const selectedTokenText = document.getElementById('selectedTokenText');
+    const selectedTokenId = document.getElementById('selectedTokenId');
+    const selectedTokenPos = document.getElementById('selectedTokenPos');
+    const selectedTokenBytes = document.getElementById('selectedTokenBytes');
+
+    // Etapa 2 DOM
+    const attnTargetLabel = document.getElementById('attnTargetLabel');
+    const attentionMatrixContainer = document.getElementById('attentionMatrixContainer');
+    const headDescriptionText = document.getElementById('headDescriptionText');
+
+    // Etapa 3 DOM
+    const decodingStepBadge = document.getElementById('decodingStepBadge');
+    const candidatesTableBody = document.getElementById('candidatesTableBody');
+    const entropyBitsVal = document.getElementById('entropyBitsVal');
+    const entropyStateBadge = document.getElementById('entropyStateBadge');
+    const entropyBar = document.getElementById('entropyBar');
+
+    // Memoria KV Cache DOM
+    const totalContextPctBadge = document.getElementById('totalContextPctBadge');
+    const totalTokensSummary = document.getElementById('totalTokensSummary');
+    const totalKvKbSummary = document.getElementById('totalKvKbSummary');
+    const barSystemSeg = document.getElementById('barSystemSeg');
+    const barUserSeg = document.getElementById('barUserSeg');
+    const barOutputSeg = document.getElementById('barOutputSeg');
+    const kvSysTokens = document.getElementById('kvSysTokens');
+    const kvSysMem = document.getElementById('kvSysMem');
+    const kvUserTokens = document.getElementById('kvUserTokens');
+    const kvUserMem = document.getElementById('kvUserMem');
+    const kvOutTokens = document.getElementById('kvOutTokens');
+    const kvOutMem = document.getElementById('kvOutMem');
+
+    // Etapa 4 y Telemetría DOM
+    const outputTokensBox = document.getElementById('outputTokensBox');
+    const inspectedOutputLabel = document.getElementById('inspectedOutputLabel');
+    const metricTtft = document.getElementById('metricTtft');
+    const metricTps = document.getElementById('metricTps');
+    const metricLatency = document.getElementById('metricLatency');
+    const metricFlops = document.getElementById('metricFlops');
+    const metricSampling = document.getElementById('metricSampling');
+    const copyOutputBtn = document.getElementById('copyOutputBtn');
+    const toastFeedback = document.getElementById('toastFeedback');
+
+    // Diccionario de IDs fijos reconocibles + hash determinista para el resto
+    const KNOWN_VOCAB_IDS = {
+      'La': 1428, 'Una': 2914, 'Las': 3105, 'El': 1192, 'No': 1840,
+      'enzima': 48912, 'proteína': 39410, 'catalizador': 44120, 'reacciones': 31804,
+      'código': 19842, 'reduce': 27411, 'array': 15209, 'banco': 22618,
+      'Explicá': 41205, 'qué': 4892, 'es': 1650, 'una': 2104, 'y': 331,
+      'por': 1940, 'acelera': 46310, 'biológicas': 47821, 'en': 1120,
+      'frase': 18490, 'clara': 24115, 'Si': 2310, 'todas': 8912, 'máquinas': 35102
+    };
+
+    function getVocabId(tokenStr) {
+      const clean = tokenStr.replace(/^##/, '');
+      if (KNOWN_VOCAB_IDS[clean] !== undefined) return KNOWN_VOCAB_IDS[clean];
+      let hash = 2166136261;
+      for (let i = 0; i < tokenStr.length; i++) {
+        hash ^= tokenStr.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      return (Math.abs(hash) % 49000) + 1024;
+    }
+
+    function getByteLength(str) {
+      return new TextEncoder().encode(str).length;
+    }
+
+    /**
+     * Tokeniza el texto en objetos detallados { text, id, pos, bytes, isStopword }
+     */
+    function buildTokenObjects(text) {
+      const clean = text.trim();
+      if (!clean) return [];
+      const stopwords = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'y', 'o', 'en', 'a', 'por', 'para', 'con', 'sin', 'sobre', 'que', 'qué', 'es', 'se', 'su', 'sus', 'al', 'lo', 'como', 'cómo', 'si']);
+      const rawPieces = clean.match(/[^\s\wáéíóúüñÁÉÍÓÚÜÑ]+|[a-záéíóúüñÁÉÍÓÚÜÑ0-9]+/gi) || [];
+      const result = [];
+
+      rawPieces.forEach(piece => {
+        if (piece.length > 7 && /^[a-záéíóúüñ]+$/i.test(piece)) {
+          const splitAt = Math.ceil(piece.length * 0.62);
+          const p1 = piece.slice(0, splitAt);
+          const p2 = '##' + piece.slice(splitAt);
+          result.push({
+            text: p1,
+            id: getVocabId(p1),
+            pos: result.length,
+            bytes: getByteLength(p1),
+            isStopword: stopwords.has(p1.toLowerCase())
+          });
+          result.push({
+            text: p2,
+            id: getVocabId(p2),
+            pos: result.length,
+            bytes: getByteLength(p2.replace('##', '')),
+            isStopword: false
+          });
+        } else {
+          result.push({
+            text: piece,
+            id: getVocabId(piece),
+            pos: result.length,
+            bytes: getByteLength(piece),
+            isStopword: stopwords.has(piece.toLowerCase())
+          });
+        }
+      });
+
+      return result;
+    }
+
+    /**
+     * Renderiza las cápsulas de tokens (Etapa 01)
+     */
+    function renderTokenizer() {
+      const text = promptInput.value;
+      charCountLabel.textContent = `${text.length} caracteres`;
+      byteCountLabel.textContent = `${getByteLength(text)} bytes UTF-8`;
+
+      promptTokensData = buildTokenObjects(text);
+      if (selectedPromptTokenIdx >= promptTokensData.length) {
+        selectedPromptTokenIdx = Math.max(0, promptTokensData.length - 1);
+      }
+
+      tokensContainer.innerHTML = '';
+      if (promptTokensData.length === 0) {
+        tokensContainer.innerHTML = '<span class="text-slate-500 italic">Ingresá texto para descomponerlo en tokens e IDs...</span>';
+        updateSelectedTokenInspector();
+        renderMultiHeadAttention();
+        updateKvCacheMonitor();
+        return;
+      }
+
+      promptTokensData.forEach((tok, idx) => {
+        const isSelected = idx === selectedPromptTokenIdx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'px-2.5 py-1.5 rounded-lg border border-bio bg-bio/20 text-white font-semibold shadow-[0_0_12px_rgba(0,255,157,0.22)] flex flex-col items-start transition cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-lg border border-borderline bg-panel/90 text-slate-200 hover:border-cyanbio/70 hover:bg-panel flex flex-col items-start transition cursor-pointer';
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-1.5">
+            <span class="${isSelected ? 'text-bio' : 'text-slate-100'}">${escapeHtml(tok.text)}</span>
+            <span class="text-[9px] px-1 rounded bg-void text-slate-400">#${tok.pos}</span>
+          </div>
+          <span class="text-[9px] ${isSelected ? 'text-cyanbio' : 'text-slate-500'} mt-0.5">ID:${tok.id}</span>
+        `;
+
+        const activateToken = () => {
+          if (selectedPromptTokenIdx !== idx) {
+            selectedPromptTokenIdx = idx;
+            renderTokenizer();
+          }
+        };
+
+        btn.addEventListener('click', activateToken);
+        btn.addEventListener('mouseenter', activateToken);
+        tokensContainer.appendChild(btn);
+      });
+
+      updateSelectedTokenInspector();
+      renderMultiHeadAttention();
+      updateKvCacheMonitor();
+    }
+
+    function updateSelectedTokenInspector() {
+      const tok = promptTokensData[selectedPromptTokenIdx];
+      if (!tok) {
+        selectedTokenText.textContent = '—';
+        selectedTokenId.textContent = '0';
+        selectedTokenPos.textContent = '0';
+        selectedTokenBytes.textContent = '0 B';
+        return;
+      }
+      selectedTokenText.textContent = `"${tok.text}"`;
+      selectedTokenId.textContent = tok.id;
+      selectedTokenPos.textContent = tok.pos;
+      selectedTokenBytes.textContent = `${tok.bytes} B`;
+    }
+
+    /**
+     * Calcula y renderiza Multi-Head Attention (Etapa 02)
+     */
+    function renderMultiHeadAttention() {
+      attentionMatrixContainer.innerHTML = '';
+      const targetTok = promptTokensData[selectedPromptTokenIdx];
+
+      if (!targetTok || promptTokensData.length === 0) {
+        attnTargetLabel.textContent = '—';
+        attentionMatrixContainer.innerHTML = '<span class="font-mono text-xs text-slate-500">Sin tokens activos para calcular atención.</span>';
+        return;
+      }
+
+      attnTargetLabel.textContent = `"${targetTok.text}" (ID:${targetTok.id})`;
+
+      // Calculamos puntuaciones crudas según la cabeza seleccionada
+      const rawScores = promptTokensData.map((tok, idx) => {
+        const dist = Math.abs(idx - selectedPromptTokenIdx);
+        if (currentHead === 'syntactic') {
+          // Head 01: conexiones gramaticales (verbos, artículos cercanos y estructura)
+          if (idx === selectedPromptTokenIdx) return 1.8;
+          if (dist === 1) return 2.9;
+          if (!tok.isStopword && targetTok.isStopword) return 2.6;
+          if (tok.text.endsWith('á') || tok.text.endsWith('a') || tok.text.endsWith('ar') || tok.text.endsWith('er')) return 2.4;
+          return Math.max(0.2, 1.4 - dist * 0.15);
+        } else if (currentHead === 'semantic') {
+          // Head 02: palabras de alto contenido semántico (no stopwords)
+          if (idx === selectedPromptTokenIdx) return 2.2;
+          if (!tok.isStopword && tok.text.length >= 4) return 3.3 + (tok.text.length * 0.12);
+          if (!tok.isStopword) return 2.1;
+          return 0.25;
+        } else {
+          // Head 03: ventana posicional / contexto cercano
+          if (idx === selectedPromptTokenIdx) return 3.8;
+          return Math.max(0.15, 3.4 * Math.exp(-dist * 0.55));
+        }
+      });
+
+      // Normalizamos a porcentajes (Softmax sobre atención)
+      const maxS = Math.max(...rawScores);
+      const exps = rawScores.map(s => Math.exp(s - maxS));
+      const sumExp = exps.reduce((a, b) => a + b, 0);
+      const weights = exps.map(e => e / sumExp);
+
+      // Ordenamos para mostrar las conexiones más relevantes arriba
+      const ranked = promptTokensData.map((tok, idx) => ({
+        tok,
+        weight: weights[idx]
+      })).sort((a, b) => b.weight - a.weight).slice(0, 7);
+
+      ranked.forEach(item => {
+        const pct = (item.weight * 100).toFixed(1);
+        const isSelf = item.tok.pos === selectedPromptTokenIdx;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2.5 font-mono text-xs';
+        row.innerHTML = `
+          <div class="w-28 sm:w-32 truncate flex items-center justify-between gap-1 px-2 py-0.5 rounded bg-panel border ${isSelf ? 'border-bio/50 text-bio' : 'border-borderline text-slate-200'}">
+            <span class="truncate">${escapeHtml(item.tok.text)}</span>
+            <span class="text-[9px] text-slate-500">#${item.tok.pos}</span>
+          </div>
+          <div class="flex-1 h-2 rounded-full bg-panel overflow-hidden border border-borderline/80">
+            <div class="h-full rounded-full transition-all duration-300 ${isSelf ? 'bg-bio' : 'bg-cyanbio'}" style="width: ${Math.min(100, pct * 1.4)}%;"></div>
+          </div>
+          <span class="w-12 text-right text-[11px] ${parseFloat(pct) > 20 ? 'text-bio font-bold' : 'text-slate-400'}">${pct}%</span>
+        `;
+        attentionMatrixContainer.appendChild(row);
+      });
+    }
+
+    /**
+     * Calcula Softmax con temperatura T, filtrado Top-P y Entropía de Shannon H
+     */
+    function evaluateCandidatesMath(candidates, temperature, topP) {
+      const T = Math.max(0.1, temperature);
+      const maxLogit = Math.max(...candidates.map(c => c.logit));
+      const exps = candidates.map(c => Math.exp((c.logit - maxLogit) / T));
+      const sumExp = exps.reduce((acc, v) => acc + v, 0);
+
+      // Ordenar de mayor a menor probabilidad
+      const sorted = candidates.map((c, idx) => ({
+        token: c.token,
+        id: getVocabId(c.token),
+        logit: c.logit,
+        prob: exps[idx] / sumExp
+      })).sort((a, b) => b.prob - a.prob);
+
+      // Aplicar Top-P (Nucleus Sampling)
+      let cumulative = 0;
+      sorted.forEach((item, idx) => {
+        if (idx === 0 || cumulative < topP) {
+          item.inTopP = true;
+        } else {
+          item.inTopP = false;
+        }
+        cumulative += item.prob;
+        item.cumProb = cumulative;
+      });
+
+      // Entropía de Shannon H = -sum(P_i * log2(P_i))
+      let entropy = 0;
+      sorted.forEach(item => {
+        if (item.prob > 1e-9) {
+          entropy -= item.prob * Math.log2(item.prob);
+        }
+      });
+
+      return { sorted, entropy };
+    }
+
+    /**
+     * Renderiza la Etapa 03: Logits crudos, Softmax, Top-P y Entropía de Shannon
+     */
+    function renderMathPredictionPanel() {
+      const preset = PRESETS[currentPresetKey] || PRESETS.custom;
+      let activeCandidates = preset.initialCandidates;
+      let stepTitle = 'PASO DECODIFICACIÓN #1';
+
+      if (outputStepsData.length > 0 && outputStepsData[inspectedOutputStepIdx]) {
+        activeCandidates = outputStepsData[inspectedOutputStepIdx].candidates;
+        stepTitle = `PASO DECODIFICACIÓN #${inspectedOutputStepIdx + 1}`;
+      }
+
+      decodingStepBadge.textContent = stepTitle;
+
+      const { sorted, entropy } = evaluateCandidatesMath(activeCandidates, currentTemperature, currentTopP);
+      candidatesTableBody.innerHTML = '';
+
+      sorted.forEach((item, idx) => {
+        const pct = (item.prob * 100).toFixed(1);
+        const logitSign = item.logit >= 0 ? `+${item.logit.toFixed(2)}` : item.logit.toFixed(2);
+        const tr = document.createElement('tr');
+        tr.className = item.inTopP ? 'bg-void/60 hover:bg-panel/60 transition' : 'bg-void/30 opacity-50';
+
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-semibold ${idx === 0 ? 'text-bio' : 'text-slate-200'}">
+            "${escapeHtml(item.token)}"
+          </td>
+          <td class="py-2 px-2 text-slate-400">${item.id}</td>
+          <td class="py-2 px-2 text-amberbio">${logitSign}</td>
+          <td class="py-2 px-3">
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-1.5 rounded-full bg-panel overflow-hidden">
+                <div class="h-full ${item.inTopP ? (idx === 0 ? 'bg-bio' : 'bg-cyanbio') : 'bg-slate-600'}" style="width: ${pct}%;"></div>
+              </div>
+              <span class="w-11 text-right ${idx === 0 ? 'text-bio font-bold' : 'text-slate-300'}">${pct}%</span>
+            </div>
+          </td>
+          <td class="py-2 px-3 text-right">
+            ${item.inTopP
+              ? `<span class="px-1.5 py-0.5 rounded bg-bio/10 border border-bio/30 text-[10px] text-bio">${idx === 0 ? '★ ELEGIDO' : 'EN TOP-P'}</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-panel border border-borderline text-[10px] text-slate-500">FILTRADO</span>`
+            }
+          </td>
+        `;
+        candidatesTableBody.appendChild(tr);
+      });
+
+      // Actualizar indicador de Entropía de Shannon
+      const maxTheoreticalEntropy = Math.log2(sorted.length);
+      const entropyPct = Math.min(100, Math.round((entropy / maxTheoreticalEntropy) * 100));
+      entropyBitsVal.textContent = `${entropy.toFixed(2)} bits`;
+      entropyBar.style.width = `${entropyPct}%`;
+
+      if (entropy < 1.0) {
+        entropyStateBadge.textContent = 'Determinista (Alta certeza)';
+        entropyStateBadge.className = 'px-2 py-0.5 rounded bg-void border border-cyanbio/40 text-[11px] text-cyanbio';
+      } else if (entropy < 1.75) {
+        entropyStateBadge.textContent = 'Equilibrado';
+        entropyStateBadge.className = 'px-2 py-0.5 rounded bg-void border border-bio/40 text-[11px] text-bio';
+      } else {
+        entropyStateBadge.textContent = 'Alta Entropía (Disperso)';
+        entropyStateBadge.className = 'px-2 py-0.5 rounded bg-void border border-amberbio/40 text-[11px] text-amberbio';
+      }
+    }
+
+    /**
+     * Actualiza el Monitor de Memoria y KV Cache
+     */
+    function updateKvCacheMonitor() {
+      const userToks = promptTokensData.length;
+      const outToks = outputStepsData.length;
+      const totalToks = SYSTEM_PROMPT_TOKENS + userToks + outToks;
+
+      const sysMemMb = ((SYSTEM_PROMPT_TOKENS * KV_KB_PER_TOKEN) / 1024).toFixed(2);
+      const userMemMb = ((userToks * KV_KB_PER_TOKEN) / 1024).toFixed(2);
+      const outMemMb = ((outToks * KV_KB_PER_TOKEN) / 1024).toFixed(2);
+      const totalMemMb = ((totalToks * KV_KB_PER_TOKEN) / 1024).toFixed(2);
+
+      const realPct = ((totalToks / MAX_CONTEXT_TOKENS) * 100).toFixed(2);
+
+      totalContextPctBadge.textContent = `${realPct}% USADO`;
+      totalTokensSummary.textContent = `${totalToks} / 8,192 tok`;
+      totalKvKbSummary.textContent = `${totalMemMb} MB`;
+
+      kvSysTokens.textContent = SYSTEM_PROMPT_TOKENS;
+      kvSysMem.textContent = `${sysMemMb} MB`;
+      kvUserTokens.textContent = userToks;
+      kvUserMem.textContent = `${userMemMb} MB`;
+      kvOutTokens.textContent = outToks;
+      kvOutMem.textContent = `${outMemMb} MB`;
+
+      // Proporción visual amplificada para que los 3 segmentos sean claramente legibles
+      const visualScale = Math.max(totalToks, 280);
+      barSystemSeg.style.width = `${Math.max(8, (SYSTEM_PROMPT_TOKENS / visualScale) * 100)}%`;
+      barUserSeg.style.width = `${Math.max(4, (userToks / visualScale) * 100)}%`;
+      barOutputSeg.style.width = `${Math.max(4, (outToks / visualScale) * 100)}%`;
+    }
+
+    /**
+     * Genera candidatos plausibles por cada palabra de la respuesta para poder inspeccionarla al hacer clic
+     */
+    function buildOutputSteps(responseText) {
+      const preset = PRESETS[currentPresetKey] || PRESETS.custom;
+      const words = responseText.trim().split(/\s+/).filter(Boolean);
+
+      return words.map((word, idx) => {
+        if (idx === 0) {
+          return {
+            word,
+            id: getVocabId(word),
+            candidates: preset.initialCandidates
+          };
+        }
+
+        // Creamos 4 alternativas contextuales coherentes para cada paso
+        const baseLogit = 3.2 + ((idx * 7) % 13) * 0.11;
+        const altPool = ['que', 'para', 'como', 'en', 'el', 'un', 'de', 'sin', 'con', 'más', 'al', 'su', 'por', 'este', 'cada'];
+        const chosenAlts = [];
+        for (let k = 1; k <= 4; k++) {
+          let candidateWord = altPool[(idx * 3 + k * 5) % altPool.length];
+          if (candidateWord.toLowerCase() === word.toLowerCase()) candidateWord = 'así';
+          chosenAlts.push({
+            token: candidateWord,
+            logit: parseFloat((baseLogit - k * 0.82 - (idx % 3) * 0.15).toFixed(2))
+          });
+        }
+
+        return {
+          word,
+          id: getVocabId(word),
+          candidates: [
+            { token: word, logit: parseFloat(baseLogit.toFixed(2)) },
+            ...chosenAlts
+          ]
+        };
+      });
+    }
+
+    function getActiveResponseString() {
+      const preset = PRESETS[currentPresetKey] || PRESETS.custom;
+      if (currentTemperature <= 0.45) return preset.responses.low;
+      if (currentTemperature <= 0.95) return preset.responses.mid;
+      return preset.responses.high;
+    }
+
+    /**
+     * Renderiza la caja de salida con tokens clicables para inspección individual
+     */
+    function renderOutputTokensBox(visibleCount) {
+      outputTokensBox.innerHTML = '';
+      const count = visibleCount !== undefined ? visibleCount : outputStepsData.length;
+
+      for (let i = 0; i < count; i++) {
+        const step = outputStepsData[i];
+        const isInspected = i === inspectedOutputStepIdx;
+        const span = document.createElement('button');
+        span.type = 'button';
+        span.className = isInspected
+          ? 'px-1.5 py-0.5 rounded bg-bio/20 border border-bio text-bio font-mono text-xs sm:text-sm font-semibold shadow-[0_0_10px_rgba(0,255,157,0.2)] cursor-pointer transition'
+          : 'px-1.5 py-0.5 rounded hover:bg-panel border border-transparent hover:border-cyanbio/50 text-slate-100 font-sans text-sm sm:text-base cursor-pointer transition';
+        span.textContent = step.word;
+        span.title = `Paso #${i + 1} | ID: ${step.id} — Clic para inspeccionar logits`;
+
+        span.addEventListener('click', () => {
+          inspectedOutputStepIdx = i;
+          inspectedOutputLabel.textContent = `Inspeccionando: "${step.word}" (Paso #${i + 1} · ID:${step.id})`;
+          renderOutputTokensBox(outputStepsData.length);
+          renderMathPredictionPanel();
+        });
+
+        outputTokensBox.appendChild(span);
+      }
+
+      if (count > 0 && outputStepsData[inspectedOutputStepIdx]) {
+        const cur = outputStepsData[inspectedOutputStepIdx];
+        inspectedOutputLabel.textContent = `Inspeccionando: "${cur.word}" (Paso #${inspectedOutputStepIdx + 1} · ID:${cur.id})`;
+      }
+    }
+
+    /**
+     * Actualiza las métricas de telemetría Prefill (TTFT) y Decode (TPS)
+     */
+    function updateTelemetryMetrics() {
+      const inputCount = SYSTEM_PROMPT_TOKENS + promptTokensData.length;
+      const outCount = outputStepsData.length || 24;
+
+      // TTFT depende del tamaño del prompt en fase Prefill
+      const ttftMs = Math.round(38 + inputCount * 0.34);
+      // TPS en fase Decode
+      const tpsVal = (78.5 - (outCount * 0.12)).toFixed(1);
+      const decodeMs = Math.round((outCount / parseFloat(tpsVal)) * 1000);
+      const totalMs = ttftMs + decodeMs;
+
+      // ~14 GFLOPs por token para un modelo ~7B
+      const tflops = (((inputCount + outCount) * 14) / 1000).toFixed(2);
+
+      metricTtft.textContent = `${ttftMs} ms`;
+      metricTps.textContent = `${tpsVal} tok/s`;
+      metricLatency.textContent = `${totalMs} ms`;
+      metricFlops.textContent = `${tflops} TFLOPs`;
+      metricSampling.textContent = `T=${currentTemperature.toFixed(2)} P=${currentTopP.toFixed(2)}`;
+    }
+
+    /**
+     * Ejecuta toda la simulación de inferencia (Prefill + Decode en tiempo real)
+     */
+    async function runFullInference() {
+      if (isRunning) return;
+      const text = promptInput.value.trim();
+      if (!text) {
+        promptInput.focus();
+        return;
+      }
+
+      isRunning = true;
+      manualStep = 4;
+      stepCounterLabel.textContent = '4/4';
+      if (streamInterval) clearInterval(streamInterval);
+
+      runBtn.disabled = true;
+      runBtn.classList.add('opacity-70');
+      runBtnText.textContent = 'Inferencia en curso...';
+      engineStatusBadge.textContent = 'PREFILL // BUSY';
+      engineStatusBadge.className = 'text-cyanbio font-semibold animate-pulse';
+
+      const cards = [
+        document.getElementById('cardStage1'),
+        document.getElementById('cardStage2'),
+        document.getElementById('cardStage3'),
+        document.getElementById('cardStage4')
+      ];
+      cards.forEach(c => c.classList.remove('stage-active', 'stage-done'));
+
+      // Etapa 1: Tokenización
+      cards[0].classList.add('stage-active');
+      pipelineStepText.textContent = '1 / 4 · TOKENIZACIÓN BPE';
+      pipelineProgressBar.style.width = '25%';
+      renderTokenizer();
+      await sleep(220);
+      cards[0].classList.remove('stage-active');
+      cards[0].classList.add('stage-done');
+
+      // Etapa 2: Multi-Head Attention
+      cards[1].classList.add('stage-active');
+      pipelineStepText.textContent = '2 / 4 · MULTI-HEAD ATTENTION';
+      pipelineProgressBar.style.width = '50%';
+      renderMultiHeadAttention();
+      await sleep(240);
+      cards[1].classList.remove('stage-active');
+      cards[1].classList.add('stage-done');
+
+      // Preparar respuesta y pasos de decodificación
+      const responseStr = getActiveResponseString();
+      outputStepsData = buildOutputSteps(responseStr);
+      inspectedOutputStepIdx = 0;
+
+      // Etapa 3: Logits y Softmax
+      cards[2].classList.add('stage-active');
+      pipelineStepText.textContent = '3 / 4 · LOGITS & SOFTMAX';
+      pipelineProgressBar.style.width = '75%';
+      renderMathPredictionPanel();
+      updateKvCacheMonitor();
+      updateTelemetryMetrics();
+      await sleep(240);
+      cards[2].classList.remove('stage-active');
+      cards[2].classList.add('stage-done');
+
+      // Etapa 4: Streaming Decode token por token
+      cards[3].classList.add('stage-active');
+      engineStatusBadge.textContent = 'DECODE // STREAMING';
+      engineStatusBadge.className = 'text-bio font-semibold animate-pulse';
+      pipelineStepText.textContent = '4 / 4 · DECODIFICANDO TOKENS';
+      pipelineProgressBar.style.width = '92%';
+
+      await streamOutputTokens();
+
+      cards[3].classList.remove('stage-active');
+      cards[3].classList.add('stage-done');
+      pipelineStepText.textContent = '4 / 4 · INFERENCIA COMPLETADA';
+      pipelineProgressBar.style.width = '100%';
+      engineStatusBadge.textContent = 'LISTO // IDLE';
+      engineStatusBadge.className = 'text-emerald-400 font-semibold';
+
+      runBtn.disabled = false;
+      runBtn.classList.remove('opacity-70');
+      runBtnText.textContent = 'Ejecutar Inferencia';
+      isRunning = false;
+    }
+
+    function streamOutputTokens() {
+      return new Promise(resolve => {
+        let shown = 0;
+        outputTokensBox.innerHTML = '';
+        outputTokensBox.classList.add('cursor-blink');
+
+        streamInterval = setInterval(() => {
+          if (shown < outputStepsData.length) {
+            shown++;
+            renderOutputTokensBox(shown);
+          } else {
+            clearInterval(streamInterval);
+            outputTokensBox.classList.remove('cursor-blink');
+            resolve();
+          }
+        }, 38);
+      });
+    }
+
+    /**
+     * Ejecución paso a paso para inspección pedagógica etapa por etapa
+     */
+    function advanceStepByStep() {
+      if (isRunning) return;
+      const text = promptInput.value.trim();
+      if (!text) return;
+
+      manualStep = (manualStep % 4) + 1;
+      stepCounterLabel.textContent = `${manualStep}/4`;
+
+      const cards = [
+        document.getElementById('cardStage1'),
+        document.getElementById('cardStage2'),
+        document.getElementById('cardStage3'),
+        document.getElementById('cardStage4')
+      ];
+      cards.forEach((c, idx) => {
+        c.classList.remove('stage-active', 'stage-done');
+        if (idx + 1 < manualStep) c.classList.add('stage-done');
+        if (idx + 1 === manualStep) c.classList.add('stage-active');
+      });
+
+      pipelineProgressBar.style.width = `${manualStep * 25}%`;
+
+      if (manualStep === 1) {
+        pipelineStepText.textContent = 'PASO 1 / 4 · TOKENIZACIÓN Y VOCAB IDs';
+        renderTokenizer();
+      } else if (manualStep === 2) {
+        pipelineStepText.textContent = 'PASO 2 / 4 · MULTI-HEAD ATTENTION';
+        renderMultiHeadAttention();
+      } else if (manualStep === 3) {
+        pipelineStepText.textContent = 'PASO 3 / 4 · LOGITS, SOFTMAX Y ENTROPÍA';
+        const responseStr = getActiveResponseString();
+        outputStepsData = buildOutputSteps(responseStr);
+        inspectedOutputStepIdx = 0;
+        renderMathPredictionPanel();
+        updateKvCacheMonitor();
+      } else if (manualStep === 4) {
+        pipelineStepText.textContent = 'PASO 4 / 4 · DECODIFICACIÓN Y KV CACHE';
+        renderOutputTokensBox(outputStepsData.length);
+        updateKvCacheMonitor();
+        updateTelemetryMetrics();
+      }
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // --- EVENT LISTENERS ---
+
+    // Selector de Escenarios (Presets)
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        currentPresetKey = key;
+
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.className = 'preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-panel text-slate-300 border border-borderline transition hover:border-cyanbio hover:text-cyanbio cursor-pointer';
+        });
+        btn.className = 'preset-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-bio/15 text-bio border border-bio/50 transition hover:bg-bio/25 cursor-pointer';
+
+        const preset = PRESETS[key];
+        presetHint.textContent = preset.hint;
+
+        if (key === 'custom') {
+          promptInput.value = '';
+          promptInput.placeholder = 'Escribí acá tu consulta y presioná Ejecutar Inferencia...';
+          promptInput.focus();
+          outputStepsData = [];
+          renderTokenizer();
+          renderMathPredictionPanel();
+          outputTokensBox.innerHTML = '<span class="font-mono text-xs text-slate-500">Esperando ejecución sobre tu prompt personalizado...</span>';
+        } else {
+          promptInput.value = preset.prompt;
+          selectedPromptTokenIdx = 0;
+          runFullInference();
+        }
+      });
+    });
+
+    // Actualización en vivo al escribir en el textarea
+    promptInput.addEventListener('input', () => {
+      renderTokenizer();
+    });
+
+    // Selector de Multi-Head Attention
+    document.querySelectorAll('.head-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentHead = btn.getAttribute('data-head');
+        document.querySelectorAll('.head-btn').forEach(b => {
+          const active = b.getAttribute('data-head') === currentHead;
+          if (active) {
+            b.className = 'head-btn p-2.5 rounded-xl border border-bio bg-bio/10 text-left transition cursor-pointer';
+            b.querySelector('div:first-child').className = 'font-mono text-xs font-bold text-bio';
+          } else {
+            b.className = 'head-btn p-2.5 rounded-xl border border-borderline bg-panel text-left hover:border-cyanbio transition cursor-pointer';
+            b.querySelector('div:first-child').className = 'font-mono text-xs font-bold text-slate-200';
+          }
+        });
+
+        if (currentHead === 'syntactic') {
+          headDescriptionText.textContent = 'Head 01 rastrea dependencias gramaticales entre núcleos nominales y acciones.';
+        } else if (currentHead === 'semantic') {
+          headDescriptionText.textContent = 'Head 02 concentra atención en sustantivos técnicos y conceptos clave del dominio.';
+        } else {
+          headDescriptionText.textContent = 'Head 03 aplica decaimiento exponencial por distancia para preservar el orden local.';
+        }
+
+        renderMultiHeadAttention();
+      });
+    });
+
+    // Slider de Temperatura en tiempo real
+    tempSlider.addEventListener('input', (e) => {
+      currentTemperature = parseFloat(e.target.value);
+      tempValueBadge.textContent = currentTemperature.toFixed(2);
+      renderMathPredictionPanel();
+      updateTelemetryMetrics();
+    });
+
+    // Slider de Top-P en tiempo real
+    topPSlider.addEventListener('input', (e) => {
+      currentTopP = parseFloat(e.target.value);
+      topPValueBadge.textContent = currentTopP.toFixed(2);
+      renderMathPredictionPanel();
+      updateTelemetryMetrics();
+    });
+
+    // Botones de ejecución
+    runBtn.addEventListener('click', runFullInference);
+    stepBtn.addEventListener('click', advanceStepByStep);
+
+    // Atajo Ctrl+Enter / Cmd+Enter
+    promptInput.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        runFullInference();
+      }
+    });
+
+    // Copiar respuesta al portapapeles sin alert()
+    copyOutputBtn.addEventListener('click', () => {
+      const fullText = outputStepsData.map(s => s.word).join(' ').trim();
+      if (!fullText) return;
+
+      const tempArea = document.createElement('textarea');
+      tempArea.value = fullText;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        toastFeedback.classList.remove('hidden');
+        setTimeout(() => toastFeedback.classList.add('hidden'), 2400);
+      } catch (err) {
+        console.error('Error al copiar:', err);
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTokenizer();
+      const initialResponse = getActiveResponseString();
+      outputStepsData = buildOutputSteps(initialResponse);
+      inspectedOutputStepIdx = 0;
+      renderMathPredictionPanel();
+      renderOutputTokensBox(outputStepsData.length);
+      updateKvCacheMonitor();
+      updateTelemetryMetrics();
+    });
+  </script>
+</body>
+</html>
