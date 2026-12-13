@@ -1,1 +1,1 @@
-
+Carpeta para imágenes del blog.
