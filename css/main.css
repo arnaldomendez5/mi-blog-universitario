@@ -1,0 +1,57 @@
+:root{--v:#ff1744;--t:#f5c4cb;--l:#5c0b18;--p:rgba(14,0,3,.93)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:'Share Tech Mono','Courier New',monospace;color:var(--t);line-height:1.7;padding:0 1rem 2rem;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+#lluvia{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
+.header,.nav,.tarjeta{width:100%;max-width:1200px;background:var(--p);border:1px solid var(--l)}
+.header{border-bottom:3px solid var(--v);padding:2rem;margin-bottom:2rem}
+.header-fila{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+.header h1{font-size:3rem;line-height:1.1;text-transform:uppercase;color:var(--v);text-shadow:0 0 12px var(--v)}
+.header .sub{font-size:.9rem;border:1px solid var(--v);padding:.3rem 1.2rem}
+.header img{width:100%;max-height:200px;object-fit:cover;margin-top:1rem;border:1px solid var(--l);filter:grayscale(1) sepia(1) hue-rotate(-50deg) saturate(3)}
+.nav{padding:.8rem 2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin-bottom:2rem}
+a{color:var(--v)}
+.nav a{text-decoration:none;font-weight:bold;padding:.2rem .4rem}
+.nav a:hover,.galeria-vermas:hover{background:var(--v);color:#000}
+.container{max-width:1200px;width:100%}
+.tarjeta{padding:2rem;margin-bottom:2rem}
+.tarjeta h2{font-size:1.7rem;color:var(--v);border-bottom:1px solid var(--l);padding-bottom:.5rem;margin-bottom:1.2rem;line-height:1.3}
+.tarjeta p{margin-bottom:.8rem}
+.tarjeta p:last-child{margin-bottom:0}
+.galeria-vermas{display:block;width:fit-content;margin:1.5rem auto 0;border:1px solid var(--v);padding:.7rem 2rem;text-decoration:none}
+#lista-articulos{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.post-preview{background:#000;border:1px solid var(--l);padding:1.5rem;transition:.2s}
+.post-preview:hover{border-color:var(--v);transform:translateY(-3px)}
+.post-preview h2{font-size:1.2rem;border:none;padding:0;margin-bottom:.6rem}
+.post-preview h2 a{text-decoration:none}
+.post-preview .resumen{font-size:.95rem;margin-bottom:1rem}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem}
+.fecha{font-size:.8rem}
+.etiquetas{display:flex;flex-wrap:wrap;gap:.4rem}
+.etiqueta{border:1px solid var(--l);padding:.15rem .7rem;font-size:.75rem;color:var(--v)}
+.tarjeta iframe[src*="soundcloud"]{display:block;border:1px solid var(--l)}
+.footer{width:100%;text-align:center;padding:1rem;background:var(--p);font-size:.85rem}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+@media (max-width:700px){
+.header h1{font-size:2.2rem}.header,.tarjeta{padding:1.2rem}
+#lista-articulos{grid-template-columns:1fr}
+.nav{gap:.8rem;padding:.6rem}.nav a{font-size:.9rem}
+.tarjeta iframe[src*="soundcloud"]{height:320px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.ico{width:1em;height:1em;vertical-align:-.12em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:miter}
+.header h1,.tarjeta h2,.post-preview h2,.nav a{font-family:'Grenze Gotisch',Georgia,serif;letter-spacing:1px}
+.header h1{font-size:4.2rem;text-transform:none}
+.tarjeta h2{font-size:2.2rem}.post-preview h2{font-size:1.6rem}.nav a{font-size:1.35rem}
+@media (max-width:700px){.header h1{font-size:3rem}.nav a{font-size:1.15rem}}
+.header-fila{align-items:stretch}
+.term{flex:1;min-width:260px;max-width:620px;display:flex;flex-direction:column;justify-content:center;gap:.6rem;background:#000;border:1px solid var(--l);border-left:3px solid var(--v);padding:1rem 1.2rem;font-size:.95rem}
+.cursor{color:var(--v);animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+
+/* Índice de artículos disponible incluso sin JavaScript */
+.lista-fallback{padding-left:1.3rem;display:grid;gap:.65rem}
+.lista-fallback li{padding-left:.2rem}
+.lista-fallback a{font-weight:bold}
+.lista-fallback span{color:var(--t);opacity:.82}
+.estado-catalogo{font-size:.85rem;border-left:2px solid var(--v);padding:.4rem .7rem;margin-bottom:1rem}
