@@ -10,6 +10,8 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
+  <script src="https://cdn.jsdelivr.net/npm/gpt-tokenizer@2.9.0/dist/r50k_base.js"></script>
+
   <!-- Google Fonts: JetBrains Mono, Fira Code & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -159,7 +161,7 @@
           <span class="hidden sm:inline text-slate-600">|</span>
           <span class="inline-flex items-center gap-1.5 text-emerald-400">
             <span class="w-2 h-2 rounded-full bg-bio animate-pulse"></span>
-            TELEMETRÍA EN VIVO
+            SIMULACIÓN EDUCATIVA
           </span>
         </div>
         <div class="flex items-center gap-3 text-slate-400">
@@ -187,7 +189,7 @@
           <a href="index.html" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-panel transition">
             Inicio
           </a>
-          <a href="galeria.html" aria-current="page" class="px-3 py-2 rounded-lg bg-bio/10 text-bio border border-bio/40 font-semibold shadow-[0_0_12px_rgba(0,255,157,0.12)]">
+          <a href="laboratorio.html" aria-current="page" class="px-3 py-2 rounded-lg bg-bio/10 text-bio border border-bio/40 font-semibold shadow-[0_0_12px_rgba(0,255,157,0.12)]">
             Laboratorio
           </a>
           <a href="contacto.html" class="px-3 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-panel transition">
@@ -218,8 +220,9 @@
             Laboratorio Visual de Inteligencia Artificial
           </h1>
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Inspeccioná la mecánica matemática detrás de un turno de chat: desde la conversión del texto a <span class="tech-tip text-bio" data-tip="Enteros únicos que identifican cada fragmento de texto dentro del diccionario interno del modelo.">IDs de vocabulario</span> y la ponderación entre <span class="tech-tip text-cyanbio" data-tip="Mecanismo que permite al modelo mirar distintas relaciones (sintaxis, significado o cercanía) en paralelo.">cabezas de atención</span>, hasta el cálculo en vivo de <span class="tech-tip text-amberbio" data-tip="Puntuaciones matemáticas sin normalizar que salen de la última capa neuronal antes de convertirse en porcentajes.">logits crudos</span>, Softmax, Top-P, Entropía de Shannon y uso de KV Cache.
+            Inspeccioná la mecánica matemática detrás de un turno de chat: desde la conversión del texto a <span class="tech-tip text-bio" data-tip="Enteros únicos que identifican cada fragmento de texto dentro del diccionario interno del modelo.">IDs de vocabulario</span> y la ponderación entre <span class="tech-tip text-cyanbio" data-tip="Mecanismo que permite al modelo mirar distintas relaciones (sintaxis, significado o cercanía) en paralelo.">cabezas de atención</span>, hasta el cálculo de <span class="tech-tip text-amberbio" data-tip="Puntuaciones matemáticas sin normalizar que salen de la última capa neuronal antes de convertirse en porcentajes.">logits crudos</span>, Softmax, Top-P, Entropía de Shannon y uso de KV Cache.
           </p>
+          <p class="text-xs text-amberbio">Los tokens e IDs son reales (tokenizador de GPT-2). La atención, los logits, las respuestas y las métricas son simulados.</p>
         </div>
 
         <!-- Indicadores rápidos del entorno -->
@@ -497,13 +500,15 @@
             La red produce <strong class="text-slate-200">logits crudos (z_i)</strong> para cada candidato. Al mover <strong class="text-bio">Temperatura</strong> o <strong class="text-cyanbio">Top-P</strong>, observá cómo cambian las probabilidades y qué tokens quedan filtrados.
           </p>
 
+          <p id="topPSummary" class="font-mono text-xs text-cyanbio" aria-live="polite"></p>
+
           <!-- Tabla técnica comparativa de candidatos -->
           <div class="overflow-x-auto rounded-xl border border-borderline bg-void">
             <table class="w-full text-left border-collapse font-mono text-xs">
               <thead>
                 <tr class="border-b border-borderline bg-panel/80 text-[11px] text-slate-400">
                   <th class="py-2 px-3">TOKEN</th>
-                  <th class="py-2 px-2">VOCAB ID</th>
+                  <th class="py-2 px-2 hidden sm:table-cell">VOCAB ID</th>
                   <th class="py-2 px-2">LOGIT (z_i)</th>
                   <th class="py-2 px-3 w-40">SOFTMAX P(i)</th>
                   <th class="py-2 px-3 text-right">ESTADO TOP-P</th>
@@ -603,7 +608,7 @@
         </div>
 
         <div class="p-2.5 rounded-xl bg-panel border border-borderline font-mono text-[10px] text-slate-400 leading-relaxed">
-          Fórmula KV/token: <code class="text-slate-200">2 × 32 capas × 32 cabezas × 128 dim × 2 B (FP16) = 512 KB/tok</code>
+          Fórmula KV/token: <code class="text-slate-200">2 × 32 capas × 32 cabezas × 128 dim × 2 B (FP16) = 512 KiB/tok</code>
         </div>
       </article>
     </section>
@@ -687,7 +692,7 @@
       <div class="flex items-start gap-3">
         <span class="px-2 py-1 rounded bg-void border border-bio/40 text-bio font-bold shrink-0">GUÍA LAB</span>
         <p class="leading-relaxed">
-          Probá hacer clic en cualquier palabra de la <span class="text-slate-200">Salida Generada</span> para ver exactamente qué otros candidatos compitieron contra ella, sus logits crudos y la entropía en ese instante exacto.
+          Probá hacer clic en cualquier palabra de la <span class="text-slate-200">Salida Generada</span> para ver exactamente qué otros candidatos compitieron contra ella, sus logits crudos y la entropía en ese instante exacto. <span class="text-bio">Experimento:</span> bajá la temperatura a 0.1 y mirá la entropía; después subila a 1.5 y compará.
         </p>
       </div>
       <div id="toastFeedback" class="hidden px-3 py-1.5 rounded-lg bg-bio/15 border border-bio text-bio shrink-0">
@@ -888,7 +893,9 @@
     };
 
     function getVocabId(tokenStr) {
-      const clean = tokenStr.replace(/^##/, '');
+      const real = window.GPTTokenizer_r50k_base;
+      if (real) return real.encode(' ' + tokenStr)[0];
+      const clean = tokenStr;
       if (KNOWN_VOCAB_IDS[clean] !== undefined) return KNOWN_VOCAB_IDS[clean];
       let hash = 2166136261;
       for (let i = 0; i < tokenStr.length; i++) {
@@ -902,46 +909,27 @@
       return new TextEncoder().encode(str).length;
     }
 
-    /**
-     * Tokeniza el texto en objetos detallados { text, id, pos, bytes, isStopword }
-     */
+    // Tokenizador real de GPT-2. Junta los tokens que forman un solo carácter (á, é...)
     function buildTokenObjects(text) {
-      const clean = text.trim();
-      if (!clean) return [];
-      const stopwords = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'de', 'del', 'y', 'o', 'en', 'a', 'por', 'para', 'con', 'sin', 'sobre', 'que', 'qué', 'es', 'se', 'su', 'sus', 'al', 'lo', 'como', 'cómo', 'si']);
-      const rawPieces = clean.match(/[^\s\wáéíóúüñÁÉÍÓÚÜÑ]+|[a-záéíóúüñÁÉÍÓÚÜÑ0-9]+/gi) || [];
+      const T = window.GPTTokenizer_r50k_base;
+      if (!text.trim() || !T) return [];
+      const stopwords = new Set(['el','la','los','las','un','una','de','del','y','o','en','a','por','para','con','que','qué','es','se','su','al','lo','como','si']);
       const result = [];
-
-      rawPieces.forEach(piece => {
-        if (piece.length > 7 && /^[a-záéíóúüñ]+$/i.test(piece)) {
-          const splitAt = Math.ceil(piece.length * 0.62);
-          const p1 = piece.slice(0, splitAt);
-          const p2 = '##' + piece.slice(splitAt);
-          result.push({
-            text: p1,
-            id: getVocabId(p1),
-            pos: result.length,
-            bytes: getByteLength(p1),
-            isStopword: stopwords.has(p1.toLowerCase())
-          });
-          result.push({
-            text: p2,
-            id: getVocabId(p2),
-            pos: result.length,
-            bytes: getByteLength(p2.replace('##', '')),
-            isStopword: false
-          });
-        } else {
-          result.push({
-            text: piece,
-            id: getVocabId(piece),
-            pos: result.length,
-            bytes: getByteLength(piece),
-            isStopword: stopwords.has(piece.toLowerCase())
-          });
-        }
+      let ids = [];
+      T.encode(text.trim()).forEach(id => {
+        ids.push(id);
+        const piece = T.decode(ids);
+        if (piece.includes('\uFFFD')) return;
+        result.push({
+          text: piece.replace(/ /g, '·'),
+          id: ids.join('+'),
+          count: ids.length,
+          pos: result.length,
+          bytes: getByteLength(piece),
+          isStopword: stopwords.has(piece.trim().toLowerCase())
+        });
+        ids = [];
       });
-
       return result;
     }
 
@@ -960,7 +948,9 @@
 
       tokensContainer.innerHTML = '';
       if (promptTokensData.length === 0) {
-        tokensContainer.innerHTML = '<span class="text-slate-500 italic">Ingresá texto para descomponerlo en tokens e IDs...</span>';
+        tokensContainer.innerHTML = window.GPTTokenizer_r50k_base
+          ? '<span class="text-slate-500 italic">Ingresá texto para descomponerlo en tokens e IDs...</span>'
+          : '<span class="text-amberbio">No se pudo cargar el tokenizador. Revisá la conexión y recargá la página.</span>';
         updateSelectedTokenInspector();
         renderMultiHeadAttention();
         updateKvCacheMonitor();
@@ -1141,6 +1131,8 @@
 
       const { sorted, entropy } = evaluateCandidatesMath(activeCandidates, currentTemperature, currentTopP);
       candidatesTableBody.innerHTML = '';
+      const kept = sorted.filter(c => c.inTopP).length;
+      document.getElementById('topPSummary').textContent = `Pasan el filtro ${kept} de ${sorted.length} candidatos · el primero tiene ${(sorted[0].prob * 100).toFixed(1)}%`;
 
       sorted.forEach((item, idx) => {
         const pct = (item.prob * 100).toFixed(1);
@@ -1152,7 +1144,7 @@
           <td class="py-2 px-3 font-semibold ${idx === 0 ? 'text-bio' : 'text-slate-200'}">
             "${escapeHtml(item.token)}"
           </td>
-          <td class="py-2 px-2 text-slate-400">${item.id}</td>
+          <td class="py-2 px-2 text-slate-400 hidden sm:table-cell">${item.id}</td>
           <td class="py-2 px-2 text-amberbio">${logitSign}</td>
           <td class="py-2 px-3">
             <div class="flex items-center gap-2">
@@ -1194,7 +1186,7 @@
      * Actualiza el Monitor de Memoria y KV Cache
      */
     function updateKvCacheMonitor() {
-      const userToks = promptTokensData.length;
+      const userToks = promptTokensData.reduce((n, t) => n + t.count, 0);
       const outToks = outputStepsData.length;
       const totalToks = SYSTEM_PROMPT_TOKENS + userToks + outToks;
 
@@ -1207,14 +1199,14 @@
 
       totalContextPctBadge.textContent = `${realPct}% USADO`;
       totalTokensSummary.textContent = `${totalToks} / 8,192 tok`;
-      totalKvKbSummary.textContent = `${totalMemMb} MB`;
+      totalKvKbSummary.textContent = `${totalMemMb} MiB`;
 
       kvSysTokens.textContent = SYSTEM_PROMPT_TOKENS;
-      kvSysMem.textContent = `${sysMemMb} MB`;
+      kvSysMem.textContent = `${sysMemMb} MiB`;
       kvUserTokens.textContent = userToks;
-      kvUserMem.textContent = `${userMemMb} MB`;
+      kvUserMem.textContent = `${userMemMb} MiB`;
       kvOutTokens.textContent = outToks;
-      kvOutMem.textContent = `${outMemMb} MB`;
+      kvOutMem.textContent = `${outMemMb} MiB`;
 
       // Proporción visual amplificada para que los 3 segmentos sean claramente legibles
       const visualScale = Math.max(totalToks, 280);
@@ -1308,7 +1300,7 @@
      * Actualiza las métricas de telemetría Prefill (TTFT) y Decode (TPS)
      */
     function updateTelemetryMetrics() {
-      const inputCount = SYSTEM_PROMPT_TOKENS + promptTokensData.length;
+      const inputCount = SYSTEM_PROMPT_TOKENS + promptTokensData.reduce((n, t) => n + t.count, 0);
       const outCount = outputStepsData.length || 24;
 
       // TTFT depende del tamaño del prompt en fase Prefill
