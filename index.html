@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SoyUnVirus | Tecnología, aprendizaje y proyectos</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<meta name="description" content="Apuntes universitarios, programación, IA, electrónica y proyectos sin filtro." />
+<meta name="keywords" content="blog, programación, HTML, CSS, JavaScript, universidad, biofísica, IA, electrónica, proyectos" />
+<meta name="author" content="Arnaldo Méndez" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://soyunvirus.com.ar/" />
+<meta property="og:title" content="SoyUnVirus | Tecnología, aprendizaje y proyectos" />
+<meta property="og:description" content="Un espacio independiente para aprender, experimentar y compartir tecnología." />
+<meta property="og:url" content="https://soyunvirus.com.ar/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="img/file_000000009540720eba54e16e68d6cd7b.png.jpeg" />
+<meta name="theme-color" content="#000000" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528178299885468" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=IM+Fell+English:ital@1&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="craneo" viewBox="0 0 24 24"><path d="M12 2C7 2 3 5.5 3 10.5c0 3 1.5 5 3.5 6V21h3v-2h1v2h3v-2h1v2h3v-4.500c2-1 3.500-3 3.500-6C21 5.500 17 2 12 2zM6.500 10l4 1.500-1 2.500-3-1zM17.500 10l-4 1.500 1 2.500 3-1zM12 14l-1 2.500h2z"/></symbol><symbol id="ojo" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zM12 8c-2 2.500-2 5.500 0 8 2-2.500 2-5.500 0-8z"/></symbol><symbol id="sobre" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 9L22 5M2 19l7-8M22 19l-7-8"/></symbol><symbol id="candado" viewBox="0 0 24 24"><path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4M12 14v4"/></symbol><symbol id="onda" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 3v18M14 7v10M18 5v14M22 11v2"/></symbol><symbol id="rayo" viewBox="0 0 24 24"><path d="M14 2L4 14h7l-2 8 11-13h-7z"/></symbol><symbol id="voz" viewBox="0 0 24 24"><path d="M3 4h18v13H11l-6 4v-4H3zM8 9l3 3M11 9l-3 3M14 12h3"/></symbol></svg>
+<canvas id="lluvia" aria-hidden="true"></canvas>
+
+<header class="header">
+  <div class="header-fila">
+    <h1><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Blog<br/>Arnaldo</h1>
+    <div class="term">
+      <div>root@soyunvirus:~$ <span id="tipeo">Apuntes, código y proyectos</span><span class="cursor">█</span></div>
+      <div>Estado: en línea | <span id="reloj"></span></div>
+    </div>
+  </div>
+  <img src="img/file_000000009540720eba54e16e68d6cd7b.png.jpeg" alt="Portada del blog" />
+</header>
+
+<nav class="nav">
+  <a href="index.html"><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Inicio</a>
+  <a href="laboratorio.html"><svg class="ico" aria-hidden="true"><use href="#rayo"/></svg>Laboratorio IA</a>
+  <a href="ciberseguridad.html"><svg class="ico" aria-hidden="true"><use href="#candado"/></svg>Lab Ciberseguridad</a>
+  <a href="contacto.html"><svg class="ico" aria-hidden="true"><use href="#sobre"/></svg>Contacto</a>
+  <a href="privacidad.html"><svg class="ico" aria-hidden="true"><use href="#candado"/></svg>Privacidad</a>
+</nav>
+
+<main class="container">
+
+  <section class="tarjeta">
+    <h2><svg class="ico" aria-hidden="true"><use href="#craneo"/></svg>Bienvenido</h2>
+    <blockquote style="font-style: italic; font-family: 'IM Fell English', Georgia, serif; font-size: 1.2rem; text-align: center; line-height: 1.9; max-width: 34rem; margin: 2rem auto; border: none;">
+    <p>“Parece que los humanos, efectivamente, somos semejantes a un virus.<br>
+    Un virus es una partícula incapaz de reproducirse por sí misma,<br>
+    sino solo a expensas de células a las que invaden.</p>
+    <p>Históricamente, hemos actuado algo parasitarios con nuestro entorno;<br>
+    como un virus sobre poblamos el planeta,<br>
+    aumentamos la temperatura de la biósfera<br>
+    a causa del desarrollo técnico-industrial y económico;<br>
+    somos incluso responsables de haber extinguido<br>
+    especies completas de fauna y flora.”</p>
+    </blockquote>
+  </section>
+
+  <section class="tarjeta">
+    <h2><svg class="ico" aria-hidden="true"><use href="#rayo"/></svg>Laboratorio IA</h2>
+    <p>Experimentos y proyectos con inteligencia artificial.</p>
+    <a href="laboratorio.html" class="galeria-vermas">Entrar →</a>
+  </section>
+
+  <section class="tarjeta">
+    <h2><svg class="ico" aria-hidden="true"><use href="#onda"/></svg>Playlist</h2>
+    <iframe width="100%" height="450" scrolling="no" frameborder="no" loading="lazy" allow="autoplay"
+      src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fnano1944%2Fsets%2Fsoyunvirus-com-ar&color=%23ff1744&hide_related=true&show_comments=false&show_teaser=false&visual=false"
+      title="Playlist soyunvirus.com.ar en SoundCloud"></iframe>
+  </section>
+
+  <section class="tarjeta">
+    <h2><svg class="ico" aria-hidden="true"><use href="#rayo"/></svg>Últimos artículos</h2>
+    <div id="lista-articulos" aria-live="polite">
+      <p>Últimos artículos:</p>
+      <ul class="lista-fallback">
+      <li><a href="entradas/Minecraft.html">VoxelCraft: Guía Interactiva de Supervivencia, Biomas y Crafteo</a> <span>— Manual interactivo con selector de biomas, simulador de mesa de crafteo 3x3, fundamentos de Redstone y checklist de supervivencia.</span></li>
+      <li><a href="entradas/desapareciendo.html">Volver al futuro</a> <span>— El mundo merece ser un lugar mejor.</span></li>
+      <li><a href="entradas/capacitores.html">Capacitores: carga, energía y circuitos RC</a> <span>— Capacitancia, energía almacenada y circuitos RC de carga/descarga.</span></li>
+      <li><a href="entradas/camino-barrancas-neuquen.html">El camino hacia Barrancas</a> <span>— Un vistazo geográfico al paisaje árido y volcánico del camino de tierra hacia Barrancas Neuquén, con foto propia del recorrido.</span></li>
+      <li><a href="entradas/sistema-linfatico.html">SISTEMA LINFÁTICO</a> <span>— El sistema linfático es la estructura anatómica que transporta la linfa. Guarda algunas similitudes con el aparato circulatorio, pero el líquido que se transporta no es sangre, sino linfa. No es un si</span></li>
+      <li><a href="entradas/historia-del-rock-nacional-argentino.html">Historia del Rock Nacional Argentino</a> <span>— El rock nacional argentino es uno de los movimientos culturales más importantes del país. Desde sus orígenes en los años sesenta hasta la actualidad, ha influido en generaciones de músicos y seguidores.</span></li>
+      <li><a href="entradas/historia-de-linux-y-el-software-libre.html">Historia de Linux y el Software Libre</a> <span>— Linux nació como un proyecto de código abierto que permitió a millones de personas estudiar, modificar y compartir software. Su filosofía basada en la colaboración transformó el mundo de la informática.</span></li>
+      <li><a href="entradas/ciberestafas.html">Ciberestafas: cómo identificarlas y protegerte</a> <span>— Guía práctica sobre los tipos más comunes de estafas digitales, cómo reconocerlas y cómo protegerte.</span></li>
+      <li><a href="entradas/maradona-historia.html">Diego Maradona: Historia Completa del Dios del Fútbol</a> <span>— Repaso por la vida y carrera de Maradona: sus inicios en Villa Fiorito, el paso por Boca, el &#x27;Fútbol Champagne&#x27; en el Napoli, la gloria en el Mundial &#x27;86, sus polémicas y su eterno legado.</span></li>
+      <li><a href="entradas/que-es-una-rave.html">¿Qué es una Rave? Historia, Filosofía y Cultura</a> <span>— Descubre qué es una rave, su origen en el Londres de los 80, la filosofía PLUR, sus características y por qué genera tanta fascinación (y controversia).</span></li>
+      <li><a href="entradas/tecnicas_de_estudio.html">Las 3 Técnicas de Estudio Científicamente Probadas</a> <span>— Descubre cómo mejorar tu rendimiento académico usando Active Recall y organización del tiempo.</span></li>
+      <li><a href="entradas/barrancas-neuquen.html">Barrancas, Neuquén: Un Paraíso Natural en la Patagonia</a> <span>— Guía completa para visitar Barrancas Neuquén: cómo llegar, qué ver, mejor época y consejos para esta joya poco conocida de la Patagonia.</span></li>
+      <li><a href="entradas/prevencion-accidentes.html">Prevención de Accidentes Automovilísticos: Guía para Conductores</a> <span>— Consejos prácticos para prevenir accidentes de tránsito. Estadísticas, factores de riesgo, medidas preventivas y protocolo de emergencia.</span></li>
+      <li><a href="entradas/musica-y-mente.html">Música y Mente: El Poder Terapéutico de la Música</a> <span>— Descubre cómo la música afecta tu cerebro, reduce el estrés, mejora la memoria y potencia tu bienestar emocional. Incluye playlist recomendada.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2><svg class="ico" aria-hidden="true"><use href="#voz"/></svg>Comentarios</h2>
+    <script src="https://utteranc.es/client.js" repo="arnaldomendez5/mi-blog-universitario" issue-term="pathname" theme="github-dark" crossorigin="anonymous" async></script>
+    <p>Iniciá sesión con GitHub para dejar un comentario.</p>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 <strong>N4N01944</strong></p>
+  </footer>
+</main>
+
+<script src="js/main.js" defer></script>
+
+<script data-goatcounter="https://al2pe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

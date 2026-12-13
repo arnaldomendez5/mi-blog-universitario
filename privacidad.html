@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad | Mi Blog Universitario</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3528178299885468"
+     crossorigin="anonymous"></script>
+    <style>
+        :root { --fondo: #000; --panel: rgba(0, 12, 3, .93); --texto: #b8f5c4; --verde: #00ff41; --linea: #0b5c1f; }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--fondo); color: var(--texto); font-family: "Courier New", Courier, monospace; line-height: 1.7; }
+        canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .5; }
+        .caja { max-width: 720px; margin: 0 auto; padding: 20px; background: var(--panel); min-height: 100vh; border-inline: 1px solid var(--linea); }
+        nav { display: flex; flex-wrap: wrap; gap: 18px; border-bottom: 1px solid var(--linea); padding-bottom: 12px; }
+        a { color: var(--verde); }
+        nav a { text-decoration: none; font-weight: bold; }
+        a:hover, a:focus-visible, nav a[aria-current] { background: var(--verde); color: #000; }
+        h1, h2 { color: var(--verde); line-height: 1.3; }
+        h1 { font-size: 1.8rem; text-shadow: 0 0 10px var(--verde); }
+        h2 { font-size: 1.2rem; margin-top: 2rem; }
+        h2::before { content: "> "; }
+        footer { margin-top: 3rem; border-top: 1px solid var(--linea); font-size: .85rem; }
+    </style>
+</head>
+<body>
+    <canvas id="lluvia" aria-hidden="true"></canvas>
+    <div class="caja">
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="contacto.html">Contacto</a>
+            <a href="privacidad.html" aria-current="page">Privacidad</a>
+        </nav>
+
+        <main>
+            <h1>Política de Privacidad</h1>
+            <p>Última actualización: 12 de diciembre de 2026</p>
+            <p>En Mi Blog Universitario la privacidad de quienes lo visitan es importante. Acá se explica qué información se registra y cómo se usa.</p>
+
+            <h2>Registros y estadísticas</h2>
+            <p>Este sitio está alojado en GitHub Pages; GitHub puede registrar datos técnicos, como tu dirección IP. Además uso GoatCounter para contar visitas, sin cookies.</p>
+
+            <h2>Publicidad y cookies</h2>
+            <p>Los proveedores externos, incluido Google, usan cookies para publicar anuncios basados en tus visitas anteriores a este u otros sitios web.</p>
+            <p>Las cookies publicitarias permiten a Google y a sus socios mostrarte anuncios según tus visitas a este y/o a otros sitios de Internet.</p>
+            <p>Podés desactivar la publicidad personalizada en la <a href="https://www.google.com/settings/ads">Configuración de anuncios de Google</a> o en <a href="https://www.aboutads.info/choices/">aboutads.info</a>.</p>
+
+            <h2>Comentarios y contacto</h2>
+            <p>Los datos que envíes en un comentario o mensaje se usan para responderte o publicar tu comentario. Podés pedir que se borren desde la página de <a href="contacto.html">Contacto</a>.</p>
+
+            <h2>Sitios de terceros</h2>
+            <p>Esta política no se aplica a otros anunciantes ni sitios web. Te recomiendo leer sus propias políticas de privacidad.</p>
+
+            <h2>Consentimiento</h2>
+            <p>Al usar este sitio, aceptás esta Política de Privacidad.</p>
+        </main>
+
+        <footer>
+            <p>© 2026 N4N01944. Espacio transparente y seguro.</p>
+        </footer>
+    </div>
+
+    <script>
+        const c = document.getElementById('lluvia');
+        const x = c.getContext('2d');
+        const letras = 'アイウエオカキクケコサシスセソ0123456789';
+        const t = 16;
+        let gotas = [];
+
+        function ajustar() {
+            c.width = innerWidth;
+            c.height = innerHeight;
+            gotas = Array.from({ length: Math.ceil(c.width / t) }, () => Math.random() * c.height / t);
+        }
+
+        function dibujar() {
+            x.fillStyle = 'rgba(0,0,0,.08)';
+            x.fillRect(0, 0, c.width, c.height);
+            x.fillStyle = '#00ff41';
+            x.font = t + 'px monospace';
+            gotas.forEach((y, i) => {
+                x.fillText(letras[Math.floor(Math.random() * letras.length)], i * t, y * t);
+                gotas[i] = (y * t > c.height && Math.random() > .97) ? 0 : y + 1;
+            });
+        }
+
+        ajustar();
+        addEventListener('resize', ajustar);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(dibujar, 60);
+        }
+    </script>
+</body>
+</html>
