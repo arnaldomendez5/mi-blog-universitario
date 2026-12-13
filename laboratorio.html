@@ -222,7 +222,7 @@
           <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
             Inspeccioná la mecánica matemática detrás de un turno de chat: desde la conversión del texto a <span class="tech-tip text-bio" data-tip="Enteros únicos que identifican cada fragmento de texto dentro del diccionario interno del modelo.">IDs de vocabulario</span> y la ponderación entre <span class="tech-tip text-cyanbio" data-tip="Mecanismo que permite al modelo mirar distintas relaciones (sintaxis, significado o cercanía) en paralelo.">cabezas de atención</span>, hasta el cálculo de <span class="tech-tip text-amberbio" data-tip="Puntuaciones matemáticas sin normalizar que salen de la última capa neuronal antes de convertirse en porcentajes.">logits crudos</span>, Softmax, Top-P, Entropía de Shannon y uso de KV Cache.
           </p>
-          <p class="text-xs text-amberbio">Los tokens e IDs son reales (tokenizador de GPT-2). La atención, los logits, las respuestas y las métricas son simulados.</p>
+          <p class="text-xs text-amberbio">Los tokens e IDs son reales (tokenizador de GPT-2). La atención, los logits, las métricas y las respuestas de ejemplo son simulados. Las preguntas propias las contesta un modelo de Cloudflare Workers AI cuando está conectado.</p>
         </div>
 
         <!-- Indicadores rápidos del entorno -->
@@ -801,12 +801,15 @@
           { token: "Según", logit: 1.15 }
         ],
         responses: {
-          low: "Procesamiento completado: los tokens de tu entrada fueron indexados y ponderados según su relación sintáctica y semántica directa.",
-          mid: "En base a tu consulta personalizada, el modelo distribuyó atención sobre los conceptos centrales para generar una respuesta coherente.",
-          high: "Tu entrada activó diversas rutas asociativas en el espacio latente, combinando los términos principales con variantes léxicas más abiertas."
+          low: "Respuesta de ejemplo: este laboratorio no tiene un modelo conectado, así que no puede contestar tu pregunta. Los tokens de arriba sí son reales.",
+          mid: "Respuesta de ejemplo: este laboratorio no tiene un modelo conectado, así que no puede contestar tu pregunta. Los tokens de arriba sí son reales.",
+          high: "Respuesta de ejemplo: este laboratorio no tiene un modelo conectado, así que no puede contestar tu pregunta. Los tokens de arriba sí son reales."
         }
       }
     };
+
+    // Pegá acá la URL de tu Worker (ej: https://lab-ia.TUUSUARIO.workers.dev)
+    const WORKER_URL = 'https://lab-ia.arnaldomendez5.workers.dev';
 
     // Estado global del laboratorio
     let currentPresetKey = 'enzima';
@@ -1368,6 +1371,27 @@
       cards[1].classList.remove('stage-active');
       cards[1].classList.add('stage-done');
 
+      // Texto propio: pedir la respuesta real al Worker
+      if (currentPresetKey === 'custom' && WORKER_URL) {
+        promptInput.readOnly = true;
+        outputTokensBox.textContent = 'Consultando al modelo...';
+        let answer;
+        try {
+          const res = await fetch(WORKER_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: text }),
+            signal: AbortSignal.timeout(30000)
+          });
+          const data = await res.json();
+          answer = data.answer || data.error || 'El modelo no devolvió texto.';
+        } catch (e) {
+          answer = 'No se pudo conectar con el modelo. Probá de nuevo.';
+        }
+        promptInput.readOnly = false;
+        PRESETS.custom.responses = { low: answer, mid: answer, high: answer };
+      }
+
       // Preparar respuesta y pasos de decodificación
       const responseStr = getActiveResponseString();
       outputStepsData = buildOutputSteps(responseStr);
@@ -1517,7 +1541,18 @@
 
     // Actualización en vivo al escribir en el textarea
     promptInput.addEventListener('input', () => {
+      // Texto propio: pasa a modo libre y borra la respuesta anterior
+      currentPresetKey = 'custom';
+      clearInterval(streamInterval);
+      outputStepsData = [];
+      inspectedOutputStepIdx = 0;
+      outputTokensBox.classList.remove('cursor-blink');
+      outputTokensBox.innerHTML = '<span class="font-mono text-xs text-slate-500">Tocá "Ejecutar Inferencia". </span>';
+      inspectedOutputLabel.textContent = '';
+      presetHint.textContent = PRESETS.custom.hint;
       renderTokenizer();
+      renderMathPredictionPanel();
+      updateTelemetryMetrics();
     });
 
     // Selector de Multi-Head Attention
