@@ -147,6 +147,9 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);
       pointer-events: none;
     }
+    /* Paneles simulados ocultos */
+    #cardStage2, #cardStage3, #cardMemory, #stepBtn, #inspectedOutputLabel { display: none !important; }
+    #cardStage1 { grid-column: 1 / -1; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-bio/20 selection:text-bio">
@@ -161,12 +164,12 @@
           <span class="hidden sm:inline text-slate-600">|</span>
           <span class="inline-flex items-center gap-1.5 text-emerald-400">
             <span class="w-2 h-2 rounded-full bg-bio animate-pulse"></span>
-            SIMULACIÓN EDUCATIVA
+            MODELO EN VIVO
           </span>
         </div>
         <div class="flex items-center gap-3 text-slate-400">
           <span class="px-2 py-0.5 rounded bg-panel border border-borderline text-[10px] text-cyanbio">BIO-ARCHIVE v2.6</span>
-          <span>NODO: <strong class="text-slate-200">N4N01944</strong></span>
+          
         </div>
       </div>
 
@@ -211,22 +214,14 @@
       <div class="absolute top-0 right-0 w-72 h-72 bg-bio/5 rounded-full blur-3xl pointer-events-none"></div>
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-md bg-panel border border-borderline font-mono text-xs text-cyanbio">
-            <span>DISECCIÓN DE INFERENCIA</span>
-            <span class="text-slate-600">//</span>
-            <span>VOCABULARIO 50,257 · D_MODEL 4096 · 32 CAPAS</span>
-          </div>
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             Laboratorio Visual de Inteligencia Artificial
           </h1>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Inspeccioná la mecánica matemática detrás de un turno de chat: desde la conversión del texto a <span class="tech-tip text-bio" data-tip="Enteros únicos que identifican cada fragmento de texto dentro del diccionario interno del modelo.">IDs de vocabulario</span> y la ponderación entre <span class="tech-tip text-cyanbio" data-tip="Mecanismo que permite al modelo mirar distintas relaciones (sintaxis, significado o cercanía) en paralelo.">cabezas de atención</span>, hasta el cálculo de <span class="tech-tip text-amberbio" data-tip="Puntuaciones matemáticas sin normalizar que salen de la última capa neuronal antes de convertirse en porcentajes.">logits crudos</span>, Softmax, Top-P, Entropía de Shannon y uso de KV Cache.
-          </p>
-          <p class="text-xs text-amberbio">Los tokens e IDs son reales (tokenizador de GPT-2). La atención, los logits, las métricas y las respuestas de ejemplo son simulados. Las preguntas propias las contesta un modelo de Cloudflare Workers AI cuando está conectado.</p>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">Preguntale a un modelo real y mirá los datos de cada consulta.</p>
+          <p class="text-xs text-amberbio">Las cápsulas usan el tokenizador de GPT-2, que difiere del modelo que responde. Los conteos de tokens de abajo son los del modelo.</p>
         </div>
 
-        <!-- Indicadores rápidos del entorno -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0 font-mono text-xs">
+        <div hidden class="hidden" data-x="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0 font-mono text-xs">
           <div class="bg-panel border border-borderline rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-4">
             <span class="text-slate-400">CONTEXTO MAX:</span>
             <span class="text-bio font-semibold">8,192 TOKENS</span>
@@ -407,7 +402,7 @@
           </div>
 
           <p class="text-xs text-slate-400 leading-relaxed">
-            Cada fragmento recibe un <strong class="text-slate-200">ID entero único</strong> del diccionario BPE y su índice posicional. Hacé <strong class="text-bio">hover o clic</strong> sobre una cápsula para inspeccionar su atención.
+            Cada fragmento recibe un <strong class="text-slate-200">ID entero único</strong> del diccionario BPE y su índice posicional. Tocá una cápsula para ver su ID.
           </p>
 
           <!-- Contenedor de cápsulas de tokens interactivas -->
@@ -618,12 +613,11 @@
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-panel border border-borderline font-mono text-xs text-bio font-bold">ETAPA 04</span>
-          <h2 class="font-mono font-bold text-sm sm:text-base text-white">Decodificación Autoregresiva &amp; Telemetría Prefill/Decode</h2>
+          <h2 class="font-mono font-bold text-sm sm:text-base text-white">Respuesta y datos de la consulta</h2>
         </div>
         <div class="flex items-center gap-2 font-mono text-xs">
           <span class="px-2.5 py-1 rounded-md bg-panel border border-borderline text-cyanbio">
-            PREFILL + DECODE
-          </span>
+            DATOS REALES </span>
           <button id="copyOutputBtn" type="button" class="px-2.5 py-1 rounded-md bg-panel border border-borderline text-slate-300 hover:border-bio hover:text-bio transition cursor-pointer">
             [COPIAR RESPUESTA]
           </button>
@@ -633,7 +627,7 @@
       <!-- Panel de respuesta donde cada palabra/token es clicable -->
       <div class="space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
-          <span>SALIDA GENERADA (Hacé clic en cualquier token generado para cargar sus logits y entropía en la Etapa 03)</span>
+          <span>RESPUESTA DEL MODELO</span>
           <span id="inspectedOutputLabel" class="text-amberbio">Inspeccionando: Token generado #1</span>
         </div>
         <div id="outputTokensBox" class="p-4 rounded-xl bg-void border border-bio/35 min-h-[115px] leading-loose text-sm sm:text-base flex flex-wrap gap-1.5 items-center content-start">
@@ -641,54 +635,11 @@
         </div>
       </div>
 
-      <!-- Barra de Telemetría Realista (6 métricas clave) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono">
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Time To First Token: tiempo que tarda la fase Prefill en procesar todo tu prompt antes de emitir la primera palabra.">
-            TTFT (PREFILL)
-          </div>
-          <div id="metricTtft" class="text-sm sm:text-base font-bold text-cyanbio mt-1">72 ms</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">Primer token</div>
-        </div>
-
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Tokens Per Second: velocidad de generación durante la fase autoregresiva Decode.">
-            TPS (DECODE)
-          </div>
-          <div id="metricTps" class="text-sm sm:text-base font-bold text-bio mt-1">74.2 tok/s</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">Flujo continuo</div>
-        </div>
-
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400">LATENCIA TOTAL</div>
-          <div id="metricLatency" class="text-sm sm:text-base font-bold text-white mt-1">557 ms</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">Prefill + Decode</div>
-        </div>
-
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400 tech-tip" data-tip="Operaciones de punto flotante estimadas (2 × Parámetros activos × Tokens procesados).">
-            CÓMPUTO (FLOPs)
-          </div>
-          <div id="metricFlops" class="text-sm sm:text-base font-bold text-amberbio mt-1">1.93 TFLOPs</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">~14 GFLOPs/tok</div>
-        </div>
-
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400">MUESTREO</div>
-          <div id="metricSampling" class="text-sm sm:text-base font-bold text-slate-200 mt-1">T=0.70 P=0.90</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">Nucleus activo</div>
-        </div>
-
-        <div class="bg-panel rounded-xl p-3 border border-borderline">
-          <div class="text-[10px] text-slate-400">ESTADO NODO</div>
-          <div id="metricNodeState" class="text-sm sm:text-base font-bold text-emerald-400 mt-1">NOMINAL · 48°C</div>
-          <div class="text-[10px] text-slate-500 mt-0.5">N4N01944</div>
-        </div>
-      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 font-mono"><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">TOKENS ENTRADA</div><div id="rIn" class="text-sm font-bold text-bio mt-1">—</div></div><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">TOKENS SALIDA</div><div id="rOut" class="text-sm font-bold text-bio mt-1">—</div></div><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">TOKENS TOTAL</div><div id="rTot" class="text-sm font-bold text-bio mt-1">—</div></div><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">TIEMPO EN WORKER</div><div id="rServer" class="text-sm font-bold text-bio mt-1">—</div></div><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">TIEMPO TOTAL</div><div id="rTotal" class="text-sm font-bold text-bio mt-1">—</div></div><div class="bg-panel rounded-xl p-3 border border-borderline"><div class="text-[10px] text-slate-400">PARÁMETROS</div><div id="rParams" class="text-sm font-bold text-bio mt-1">—</div></div></div>
+      <p class="font-mono text-xs text-slate-400">MODELO: <span id="rModel" class="text-cyanbio">—</span></p>
     </section>
 
-    <!-- Nota pedagógica inferior -->
-    <section class="bg-panel/70 border border-borderline rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-slate-400">
+    <section hidden class="hidden bg-panel/70 border border-borderline rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-slate-400">
       <div class="flex items-start gap-3">
         <span class="px-2 py-1 rounded bg-void border border-bio/40 text-bio font-bold shrink-0">GUÍA LAB</span>
         <p class="leading-relaxed">
@@ -821,6 +772,7 @@
     let outputStepsData = [];
     let inspectedOutputStepIdx = 0;
     let isRunning = false;
+    let lastAnswer = '';
     let streamInterval = null;
     let manualStep = 0;
 
@@ -1302,197 +1254,56 @@
     /**
      * Actualiza las métricas de telemetría Prefill (TTFT) y Decode (TPS)
      */
-    function updateTelemetryMetrics() {
-      const inputCount = SYSTEM_PROMPT_TOKENS + promptTokensData.reduce((n, t) => n + t.count, 0);
-      const outCount = outputStepsData.length || 24;
+    function updateTelemetryMetrics() {}
 
-      // TTFT depende del tamaño del prompt en fase Prefill
-      const ttftMs = Math.round(38 + inputCount * 0.34);
-      // TPS en fase Decode
-      const tpsVal = (78.5 - (outCount * 0.12)).toFixed(1);
-      const decodeMs = Math.round((outCount / parseFloat(tpsVal)) * 1000);
-      const totalMs = ttftMs + decodeMs;
-
-      // ~14 GFLOPs por token para un modelo ~7B
-      const tflops = (((inputCount + outCount) * 14) / 1000).toFixed(2);
-
-      metricTtft.textContent = `${ttftMs} ms`;
-      metricTps.textContent = `${tpsVal} tok/s`;
-      metricLatency.textContent = `${totalMs} ms`;
-      metricFlops.textContent = `${tflops} TFLOPs`;
-      metricSampling.textContent = `T=${currentTemperature.toFixed(2)} P=${currentTopP.toFixed(2)}`;
-    }
-
-    /**
-     * Ejecuta toda la simulación de inferencia (Prefill + Decode en tiempo real)
-     */
     async function runFullInference() {
       if (isRunning) return;
       const text = promptInput.value.trim();
-      if (!text) {
-        promptInput.focus();
-        return;
-      }
-
+      if (!text) { promptInput.focus(); return; }
       isRunning = true;
-      manualStep = 4;
-      stepCounterLabel.textContent = '4/4';
-      if (streamInterval) clearInterval(streamInterval);
-
       runBtn.disabled = true;
-      runBtn.classList.add('opacity-70');
-      runBtnText.textContent = 'Inferencia en curso...';
-      engineStatusBadge.textContent = 'PREFILL // BUSY';
-      engineStatusBadge.className = 'text-cyanbio font-semibold animate-pulse';
-
-      const cards = [
-        document.getElementById('cardStage1'),
-        document.getElementById('cardStage2'),
-        document.getElementById('cardStage3'),
-        document.getElementById('cardStage4')
-      ];
-      cards.forEach(c => c.classList.remove('stage-active', 'stage-done'));
-
-      // Etapa 1: Tokenización
-      cards[0].classList.add('stage-active');
-      pipelineStepText.textContent = '1 / 4 · TOKENIZACIÓN BPE';
-      pipelineProgressBar.style.width = '25%';
-      renderTokenizer();
-      await sleep(220);
-      cards[0].classList.remove('stage-active');
-      cards[0].classList.add('stage-done');
-
-      // Etapa 2: Multi-Head Attention
-      cards[1].classList.add('stage-active');
-      pipelineStepText.textContent = '2 / 4 · MULTI-HEAD ATTENTION';
+      promptInput.readOnly = true;
+      runBtnText.textContent = 'Consultando...';
+      pipelineStepText.textContent = 'ESPERANDO AL MODELO';
       pipelineProgressBar.style.width = '50%';
-      renderMultiHeadAttention();
-      await sleep(240);
-      cards[1].classList.remove('stage-active');
-      cards[1].classList.add('stage-done');
-
-      // Texto propio: pedir la respuesta real al Worker
-      if (currentPresetKey === 'custom' && WORKER_URL) {
-        promptInput.readOnly = true;
-        outputTokensBox.textContent = 'Consultando al modelo...';
-        let answer;
-        try {
-          const res = await fetch(WORKER_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: text }),
-            signal: AbortSignal.timeout(30000)
-          });
-          const data = await res.json();
-          answer = data.answer || data.error || 'El modelo no devolvió texto.';
-        } catch (e) {
-          answer = 'No se pudo conectar con el modelo. Probá de nuevo.';
-        }
-        promptInput.readOnly = false;
-        PRESETS.custom.responses = { low: answer, mid: answer, high: answer };
+      outputTokensBox.textContent = 'Consultando al modelo...';
+      lastAnswer = '';
+      showMetrics({});
+      const t0 = performance.now();
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: text, temperature: currentTemperature, top_p: currentTopP }),
+          signal: AbortSignal.timeout(30000)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.answer) throw new Error(data.error || 'El modelo no devolvió texto.');
+        lastAnswer = data.answer;
+        outputTokensBox.textContent = data.answer;
+        showMetrics({ data, total: Math.round(performance.now() - t0) });
+        pipelineStepText.textContent = 'RESPUESTA RECIBIDA';
+      } catch (e) {
+        outputTokensBox.textContent = e.name === 'Error' ? e.message : 'No se pudo conectar con el modelo. Probá de nuevo.';
+        pipelineStepText.textContent = 'ERROR';
       }
-
-      // Preparar respuesta y pasos de decodificación
-      const responseStr = getActiveResponseString();
-      outputStepsData = buildOutputSteps(responseStr);
-      inspectedOutputStepIdx = 0;
-
-      // Etapa 3: Logits y Softmax
-      cards[2].classList.add('stage-active');
-      pipelineStepText.textContent = '3 / 4 · LOGITS & SOFTMAX';
-      pipelineProgressBar.style.width = '75%';
-      renderMathPredictionPanel();
-      updateKvCacheMonitor();
-      updateTelemetryMetrics();
-      await sleep(240);
-      cards[2].classList.remove('stage-active');
-      cards[2].classList.add('stage-done');
-
-      // Etapa 4: Streaming Decode token por token
-      cards[3].classList.add('stage-active');
-      engineStatusBadge.textContent = 'DECODE // STREAMING';
-      engineStatusBadge.className = 'text-bio font-semibold animate-pulse';
-      pipelineStepText.textContent = '4 / 4 · DECODIFICANDO TOKENS';
-      pipelineProgressBar.style.width = '92%';
-
-      await streamOutputTokens();
-
-      cards[3].classList.remove('stage-active');
-      cards[3].classList.add('stage-done');
-      pipelineStepText.textContent = '4 / 4 · INFERENCIA COMPLETADA';
       pipelineProgressBar.style.width = '100%';
-      engineStatusBadge.textContent = 'LISTO // IDLE';
-      engineStatusBadge.className = 'text-emerald-400 font-semibold';
-
       runBtn.disabled = false;
-      runBtn.classList.remove('opacity-70');
+      promptInput.readOnly = false;
       runBtnText.textContent = 'Ejecutar Inferencia';
       isRunning = false;
     }
 
-    function streamOutputTokens() {
-      return new Promise(resolve => {
-        let shown = 0;
-        outputTokensBox.innerHTML = '';
-        outputTokensBox.classList.add('cursor-blink');
-
-        streamInterval = setInterval(() => {
-          if (shown < outputStepsData.length) {
-            shown++;
-            renderOutputTokensBox(shown);
-          } else {
-            clearInterval(streamInterval);
-            outputTokensBox.classList.remove('cursor-blink');
-            resolve();
-          }
-        }, 38);
-      });
-    }
-
-    /**
-     * Ejecución paso a paso para inspección pedagógica etapa por etapa
-     */
-    function advanceStepByStep() {
-      if (isRunning) return;
-      const text = promptInput.value.trim();
-      if (!text) return;
-
-      manualStep = (manualStep % 4) + 1;
-      stepCounterLabel.textContent = `${manualStep}/4`;
-
-      const cards = [
-        document.getElementById('cardStage1'),
-        document.getElementById('cardStage2'),
-        document.getElementById('cardStage3'),
-        document.getElementById('cardStage4')
-      ];
-      cards.forEach((c, idx) => {
-        c.classList.remove('stage-active', 'stage-done');
-        if (idx + 1 < manualStep) c.classList.add('stage-done');
-        if (idx + 1 === manualStep) c.classList.add('stage-active');
-      });
-
-      pipelineProgressBar.style.width = `${manualStep * 25}%`;
-
-      if (manualStep === 1) {
-        pipelineStepText.textContent = 'PASO 1 / 4 · TOKENIZACIÓN Y VOCAB IDs';
-        renderTokenizer();
-      } else if (manualStep === 2) {
-        pipelineStepText.textContent = 'PASO 2 / 4 · MULTI-HEAD ATTENTION';
-        renderMultiHeadAttention();
-      } else if (manualStep === 3) {
-        pipelineStepText.textContent = 'PASO 3 / 4 · LOGITS, SOFTMAX Y ENTROPÍA';
-        const responseStr = getActiveResponseString();
-        outputStepsData = buildOutputSteps(responseStr);
-        inspectedOutputStepIdx = 0;
-        renderMathPredictionPanel();
-        updateKvCacheMonitor();
-      } else if (manualStep === 4) {
-        pipelineStepText.textContent = 'PASO 4 / 4 · DECODIFICACIÓN Y KV CACHE';
-        renderOutputTokensBox(outputStepsData.length);
-        updateKvCacheMonitor();
-        updateTelemetryMetrics();
-      }
+    function showMetrics({ data, total }) {
+      const u = data?.usage || {}, p = data?.parameters;
+      const set = (id, v) => document.getElementById(id).textContent = v ?? '—';
+      set('rIn', u.prompt_tokens);
+      set('rOut', u.completion_tokens);
+      set('rTot', u.total_tokens);
+      set('rServer', data ? data.telemetry.server_elapsed_ms + ' ms' : null);
+      set('rTotal', total ? total + ' ms' : null);
+      set('rParams', p ? `T=${p.temperature} P=${p.top_p}` : null);
+      set('rModel', data?.model);
     }
 
     function sleep(ms) {
@@ -1600,7 +1411,7 @@
 
     // Botones de ejecución
     runBtn.addEventListener('click', runFullInference);
-    stepBtn.addEventListener('click', advanceStepByStep);
+    
 
     // Atajo Ctrl+Enter / Cmd+Enter
     promptInput.addEventListener('keydown', (e) => {
@@ -1611,7 +1422,7 @@
 
     // Copiar respuesta al portapapeles sin alert()
     copyOutputBtn.addEventListener('click', () => {
-      const fullText = outputStepsData.map(s => s.word).join(' ').trim();
+      const fullText = lastAnswer;
       if (!fullText) return;
 
       const tempArea = document.createElement('textarea');
@@ -1631,13 +1442,10 @@
     // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
       renderTokenizer();
-      const initialResponse = getActiveResponseString();
-      outputStepsData = buildOutputSteps(initialResponse);
-      inspectedOutputStepIdx = 0;
-      renderMathPredictionPanel();
-      renderOutputTokensBox(outputStepsData.length);
-      updateKvCacheMonitor();
-      updateTelemetryMetrics();
+      outputTokensBox.textContent = 'Tocá "Ejecutar Inferencia".';
+      inspectedOutputLabel.textContent = '';
+      pipelineStepText.textContent = 'LISTO';
+      showMetrics({});
     });
   </script>
 </body>
